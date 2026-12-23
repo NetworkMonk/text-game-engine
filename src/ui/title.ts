@@ -9,13 +9,15 @@ interface Options {
   onContinue?: (() => void) | undefined;
   onBegin: () => void;
   onFile: (file: File) => void;
+  /** The stories that come with the game, apart from this one. */
+  others: { label: string; onOpen: () => void }[];
   /** Why the last file could not be opened. */
   refused?: { name: string; problems: Problem[] } | undefined;
 }
 
 const SHOWN_PROBLEMS = 12;
 
-export function createTitle({ story, notice, onContinue, onBegin, onFile, refused }: Options): HTMLElement {
+export function createTitle({ story, notice, onContinue, onBegin, onFile, others, refused }: Options): HTMLElement {
   const file = el('input', { type: 'file', accept: '.json,.zip', className: 'visually-hidden', id: 'story-file' });
   file.onchange = () => {
     if (file.files?.[0]) onFile(file.files[0]);
@@ -31,7 +33,13 @@ export function createTitle({ story, notice, onContinue, onBegin, onFile, refuse
     el('p', { className: 'byline' }, `by ${story.author}`),
     notice !== undefined && el('p', { className: 'note' }, notice),
     el('div', { className: 'actions' }, ...actions),
-    el('div', { className: 'open-file' }, file, el('label', { htmlFor: 'story-file' }, 'Open a story file')),
+    el(
+      'div',
+      { className: 'other-stories' },
+      ...others.map(({ label, onOpen }) => button(label, onOpen)),
+      file,
+      el('label', { htmlFor: 'story-file' }, 'Open a story file'),
+    ),
     refused && problemList(refused.name, refused.problems),
   );
 }

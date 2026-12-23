@@ -88,6 +88,23 @@ test('fits a narrow screen', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('comes with a shorter story, and keeps your place in both', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await expect(latest(page)).toContainText('The platform');
+  await page.getByRole('button', { name: 'Title' }).click();
+  await page.getByRole('button', { name: 'Play a shorter story' }).click();
+  await expect(page.getByRole('heading', { name: 'The Moonflower' })).toBeVisible();
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await type(page, 'lift flowerpot');
+  await expect(latest(page)).toContainText('the key to the shed');
+  await page.getByRole('button', { name: 'Title' }).click();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+  await page.getByRole('button', { name: 'Play The Last Blossom' }).click();
+  await expect(page.getByRole('heading', { name: 'The Last Blossom' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue' })).toBeVisible();
+});
+
 test.describe('story files', () => {
   const story = {
     format: 1, id: 'mine', version: '1', title: 'Mine', author: 'Me', start: 'hall',

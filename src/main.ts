@@ -1,7 +1,8 @@
 import './no-eval.ts';
 import '@fontsource/jersey-10/latin-400.css';
 import '@fontsource/vt323/latin-400.css';
-import storyUrl from '../stories/the-last-blossom/story.json?url';
+import blossomUrl from '../stories/the-last-blossom/story.json?url';
+import moonflowerUrl from '../stories/the-moonflower/story.json?url';
 import { createAtmosphere } from './atmosphere/index.ts';
 import { loadStory } from './engine/index.ts';
 import type { Problem, Story } from './engine/index.ts';
@@ -14,6 +15,12 @@ import { createGame } from './ui/game.ts';
 import type { Game } from './ui/game.ts';
 import { createTitle } from './ui/title.ts';
 import './ui/style.css';
+
+/** The stories that come with the game. It opens with the first. */
+const BUILT_IN = [
+  { id: 'the-last-blossom', label: 'Play The Last Blossom', url: blossomUrl },
+  { id: 'the-moonflower', label: 'Play a shorter story', url: moonflowerUrl },
+] as const;
 
 const store = browserStore();
 const settings = loadSettings(store, {
@@ -37,10 +44,14 @@ addEventListener('drop', (event) => {
   if (file) void openFile(file);
 });
 
-const opened = loadStory(new Uint8Array(await (await fetch(storyUrl)).arrayBuffer()));
-if (!opened.ok) throw new Error(opened.problems.map((p) => `${p.path}: ${p.message}`).join('\n'));
-current = opened;
-showTitle();
+await openBuiltIn(BUILT_IN[0].url);
+
+async function openBuiltIn(url: string): Promise<void> {
+  const opened = loadStory(new Uint8Array(await (await fetch(url)).arrayBuffer()));
+  if (!opened.ok) throw new Error(opened.problems.map((p) => `${p.path}: ${p.message}`).join('\n'));
+  current = opened;
+  showTitle();
+}
 
 function showTitle(refused?: { name: string; problems: Problem[] }): void {
   if (!current) return;
@@ -61,6 +72,10 @@ function showTitle(refused?: { name: string; problems: Problem[] }): void {
     onContinue: save.kind === 'ready' ? () => play(save.game) : undefined,
     onBegin: () => play(),
     onFile: (file) => void openFile(file),
+    others: BUILT_IN.filter(({ id }) => id !== story.id).map(({ label, url }) => ({
+      label,
+      onOpen: () => void openBuiltIn(url),
+    })),
     refused,
   });
   screen.replaceChildren(title);

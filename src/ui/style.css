@@ -127,8 +127,9 @@ canvas {
 }
 .title .actions .action { font-size: 1.35em; }
 .byline { color: var(--dim); }
-.open-file label { color: var(--dim); cursor: pointer; text-decoration: underline dotted 0.1em; text-underline-offset: 0.2em; }
-.open-file input:focus-visible + label { outline: 0.15em solid var(--accent); outline-offset: 0.15em; }
+.other-stories { display: flex; flex-wrap: wrap; gap: 0 1.6rem; align-items: center; }
+.other-stories .action, .other-stories label { color: var(--dim); cursor: pointer; text-decoration: underline dotted 0.1em; text-underline-offset: 0.2em; }
+.other-stories input:focus-visible + label { outline: 0.15em solid var(--accent); outline-offset: 0.15em; }
 .problems { max-width: 46rem; overflow-wrap: anywhere; }
 .problems b { font-weight: 400; color: var(--accent); }
 .problems ul { padding-left: 1.2em; }
