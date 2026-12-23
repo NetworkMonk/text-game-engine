@@ -1,0 +1,164 @@
+/* Registered as colours so that a change of mood can blend from one palette to the next. */
+@property --background { syntax: '<color>'; inherits: true; initial-value: #1b1426; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #f6e7ee; }
+@property --dim { syntax: '<color>'; inherits: true; initial-value: #a893b0; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #ff9ec4; }
+@property --particle { syntax: '<color>'; inherits: true; initial-value: #ffb7d5; }
+
+:root {
+  --large: 'Jersey 10', system-ui, sans-serif;
+  --small: 'VT323', ui-monospace, monospace;
+  --small-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.8rem);
+  transition: --background 3s, --text 3s, --dim 3s, --accent 3s, --particle 3s;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--small);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+.plain-font .room { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.4; }
+.plain-font {
+  --large: system-ui, sans-serif;
+  --small: ui-monospace, Menlo, Consolas, monospace;
+  --small-size: 1.15rem;
+}
+.reduced-motion { transition: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: var(--small-size); line-height: 1.35; }
+h1, h2, p, ul { margin: 0; font-weight: 400; }
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--particle);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* The game: one column, kept left like a terminal, with the prompt right under the last words. */
+.game {
+  max-width: 50rem;
+  min-height: 100dvh;
+  margin-left: clamp(0rem, 9vw, 9rem);
+  padding: 22vh 1.25rem 20vh;
+}
+.passage { margin-bottom: 1.6rem; }
+.passage > * + * { margin-top: 0.6rem; }
+.passage p { white-space: pre-line; overflow-wrap: break-word; }
+.passage img { display: block; max-width: 100%; image-rendering: pixelated; }
+.title-room { color: var(--accent); font-size: 1em; }
+.room {
+  font-family: var(--large);
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem);
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+.command, .note { color: var(--dim); }
+.error { color: var(--accent); }
+.title-end { color: var(--accent); font: 400 clamp(3rem, 2rem + 4.5vw, 5.4rem) / 1 var(--large); margin-top: 1.6rem; }
+.past, .past * { color: var(--dim); }
+
+.letter { opacity: 0; animation: surface 400ms ease-out forwards; }
+@keyframes surface { to { opacity: 1; } }
+
+.link {
+  text-decoration: underline dotted var(--accent) 0.12em;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.prompt { display: flex; color: var(--text); }
+.prompt > span:first-child { white-space: pre; color: var(--accent); }
+.field { position: relative; flex: 1; overflow: hidden; }
+.prompt-input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  caret-color: transparent;
+}
+.caret { position: absolute; top: 0; color: var(--accent); pointer-events: none; opacity: 0.35; }
+.prompt-input:focus + .caret { opacity: 1; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.reduced-motion .prompt-input:focus + .caret { animation: none; }
+
+.actions, .choices { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: baseline; }
+.choices[hidden] { display: none; }
+.choices { margin-bottom: 1rem; }
+.choices-for { color: var(--dim); }
+.action {
+  min-height: 2.75rem;
+  padding: 0 0.1em;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.action:hover { text-decoration: underline 0.1em; text-underline-offset: 0.2em; }
+:focus-visible { outline: 0.15em solid var(--accent); outline-offset: 0.15em; }
+.prompt-input:focus-visible { outline: 0; }
+
+.corner { position: fixed; top: 0; right: 0; background: var(--background); display: flex; gap: 1.2rem; padding: 0.4rem 1.1rem; }
+.corner .action { color: var(--dim); }
+.corner .action:hover { color: var(--accent); }
+
+.title {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  min-height: 100dvh;
+  margin-left: clamp(0rem, 9vw, 9rem);
+  padding: 5rem 1.25rem 14vh;
+}
+.title h1 {
+  max-width: 9em;
+  font: 400 clamp(4.6rem, 1.8rem + 13vw, 12rem) / 0.82 var(--large);
+  text-wrap: balance;
+}
+.title .actions .action { font-size: 1.35em; }
+.byline { color: var(--dim); }
+.open-file label { color: var(--dim); cursor: pointer; text-decoration: underline dotted 0.1em; text-underline-offset: 0.2em; }
+.open-file input:focus-visible + label { outline: 0.15em solid var(--accent); outline-offset: 0.15em; }
+.problems { max-width: 46rem; overflow-wrap: anywhere; }
+.problems b { font-weight: 400; color: var(--accent); }
+.problems ul { padding-left: 1.2em; }
+
+.dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 0.25rem solid var(--dim);
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+.dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.dialog h2 { font: 400 2.6rem / 1 var(--large); margin-bottom: 0.5rem; }
+.dialog .actions { margin-top: 0.75rem; }
+.setting { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; }
+.setting input, .setting select { accent-color: var(--accent); font: inherit; }
+.setting input[type='checkbox'] { width: 1.4rem; height: 1.4rem; flex: none; }
+.setting input[type='range'] { width: 9rem; }
+.setting select { border: 0.15rem solid var(--dim); background: var(--background); color: var(--text); padding: 0.1em 0.3em; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-line;
+}
+
+@media (max-width: 40rem) {
+  .game { padding-top: 5rem; }
+}
