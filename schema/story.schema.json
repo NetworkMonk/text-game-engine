@@ -1291,6 +1291,23 @@
         "topic": {
           "type": "string"
         },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "north",
+            "northeast",
+            "east",
+            "southeast",
+            "south",
+            "southwest",
+            "west",
+            "northwest",
+            "up",
+            "down",
+            "in",
+            "out"
+          ]
+        },
         "has": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"

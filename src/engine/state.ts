@@ -91,6 +91,7 @@ export function holds(when: Condition | undefined, view: View): boolean {
   if (when.target !== undefined && when.target !== command?.target) return false;
   if (when.with !== undefined && when.with !== command?.with) return false;
   if (when.topic !== undefined && !sameTopic(when.topic, command?.topic)) return false;
+  if (when.direction !== undefined && when.direction !== command?.direction) return false;
   if (when.has !== undefined && state.places[when.has] !== PLAYER) return false;
   if (when.seen !== undefined && when.seen !== state.arrival) return false;
   if (when.loop?.min !== undefined && state.loop < when.loop.min) return false;

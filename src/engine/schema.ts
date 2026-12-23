@@ -22,6 +22,8 @@ export interface Condition {
   target?: string | undefined;
   with?: string | undefined;
   topic?: string | undefined;
+  /** For the action "go". True even where there is no exit that way. */
+  direction?: Direction | undefined;
   has?: string | undefined;
   facts?: Record<string, FactValue> | undefined;
   remembers?: string | string[] | undefined;
@@ -38,6 +40,7 @@ const condition: z.ZodType<Condition> = z.lazy(() =>
     target: id.optional(),
     with: id.optional(),
     topic: z.string().optional(),
+    direction: z.enum(DIRECTIONS).optional(),
     has: id.optional(),
     facts: z.record(id, factValue).optional(),
     remembers: z.union([id, z.array(id).min(1)]).optional(),

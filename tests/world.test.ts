@@ -157,6 +157,13 @@ describe('rules', () => {
     expect(play(makeStory({ ...base, rules }), 'take key').text).toBe('You take the key.\nWell done.');
   });
 
+  it('can react to a direction, even where there is no way out', () => {
+    const rules = [{ when: { action: 'go', direction: 'west' as const }, do: [{ say: 'You walk into the wall.' }] }];
+    const walled = makeStory({ ...base, rules });
+    expect(play(walled, 'west').text).toBe('You walk into the wall.');
+    expect(play(walled, 'north').state.room).toBe('yard');
+  });
+
   it('runs all turn rules, each seeing earlier changes', () => {
     const facts = { n: { scope: 'resets' as const, initial: 0 } };
     const rules = [
