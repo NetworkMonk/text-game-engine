@@ -26,10 +26,14 @@ export function toEntries(output: OutputEvent[]): Entry[] {
   });
 }
 
+/** Blocks that stand for words nobody can read, as on a letter left in the rain. */
+export const SMUDGE = /░+(?: ░+)*/g;
+
 /** What a screen reader should say, all at once. */
 export function spoken(entries: Entry[]): string {
   return entries
     .filter((entry) => entry.kind !== 'command')
     .map(({ title, image, text }) => [title && `${title}.`, image && `Image: ${image.alt}.`, text].filter(Boolean).join(' '))
-    .join('\n');
+    .join('\n')
+    .replace(SMUDGE, 'smudged');
 }

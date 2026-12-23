@@ -37,6 +37,12 @@ describe('spoken', () => {
       ]),
     ).toBe('Hall. Image: A hall. Bare.\nRen is here.');
   });
+
+  it('says "smudged" for words that can\'t be read', () => {
+    expect(spoken([{ kind: 'text', text: 'Please ░░░░░ come ░░ bring ░░ ░░░░.' }])).toBe(
+      'Please smudged come smudged bring smudged.',
+    );
+  });
 });
 
 describe('segment', () => {
@@ -68,9 +74,10 @@ describe('segment', () => {
   });
 
   it('never loses a character, even with odd names', () => {
-    const odd = thing('odd', 'C++ (old)', 'a.b');
-    const text = 'x C++ (old) a.b axb <b>boat</b>';
+    const odd = thing('odd', 'C++ (old)', 'a.b', 'festival-goers');
+    const text = 'x C++ (old) a.b axb <b>boat</b> festival-goers';
     expect(segment(text, [odd, ferry]).map((s) => s.text).join('')).toBe(text);
+    expect(found('Two festival-goers.', [odd])).toEqual(['festival-goers=odd']);
     expect(segment('Nothing here.', [])).toEqual([{ text: 'Nothing here.' }]);
   });
 

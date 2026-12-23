@@ -1,12 +1,14 @@
 import type { Settings } from '../settings.ts';
 import { el } from './dom.ts';
-import { spoken } from './entries.ts';
+import { SMUDGE, spoken } from './entries.ts';
 import type { Entry } from './entries.ts';
 import { segment } from './links.ts';
 import type { Target } from './links.ts';
 import { FADE, stagger } from './reveal.ts';
 
 const KEPT_PASSAGES = 60;
+/** Space above a passage, in pixels, so that the buttons in the corner don't cover it. */
+const HEADROOM = 64;
 
 export interface Transcript {
   element: HTMLElement;
@@ -27,6 +29,9 @@ interface Options {
   onTap: (target: Target, word: string) => void;
 }
 
+/** Puts text on the page. Nothing in a heading can be tapped. */
+type Write = (parent: HTMLElement, text: string, heading: boolean) => void;
+
 export function createTranscript({ settings, imageUrl, onTap }: Options): Transcript {
   // Screen readers get each passage whole from here, while the visible copy is still fading in.
   const live = el('div', { className: 'visually-hidden', ariaLive: 'polite' });
@@ -35,29 +40,36 @@ export function createTranscript({ settings, imageUrl, onTap }: Options): Transc
   let current: { passage: HTMLElement; entries: Entry[]; targets: Target[] } | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  function build(entry: Entry, write: (parent: HTMLElement, text: string) => void): Node[] {
+  function build(entry: Entry, write: Write): Node[] {
     const text = (tag: 'p' | 'h2', className: string, content: string) => {
       const block = el(tag, { className });
-      write(block, content);
+      write(block, content, tag === 'h2');
       return block;
     };
     const nodes: Node[] = [];
     if (entry.title !== undefined) nodes.push(text('h2', `title-${entry.kind}`, entry.title));
     const url = entry.image && imageUrl(entry.image.src);
     if (url) nodes.push(el('img', { src: url, alt: entry.image!.alt }));
-    if (entry.text !== '') nodes.push(text('p', entry.kind, entry.kind === 'command' ? `> ${entry.text}` : entry.text));
+    const words = entry.kind === 'command' ? `> ${entry.text}` : entry.text;
+    if (words !== '') nodes.push(...words.split('\n\n').map((paragraph) => text('p', entry.kind, paragraph)));
     return nodes;
   }
 
+  /** Smudges look like blocks, and are read aloud as "smudged". */
   function writePlain(parent: HTMLElement, text: string): void {
-    parent.append(text);
+    let at = 0;
+    for (const match of text.matchAll(SMUDGE)) {
+      parent.append(text.slice(at, match.index), el('span', { role: 'img', ariaLabel: 'smudged' }, match[0]));
+      at = match.index + match[0].length;
+    }
+    parent.append(text.slice(at));
   }
 
-  function writeTappable(targets: Target[]) {
-    return (parent: HTMLElement, text: string) => {
-      for (const { text: words, target } of segment(text, targets)) {
+  function writeTappable(targets: Target[]): Write {
+    return (parent, text, heading) => {
+      for (const { text: words, target } of segment(text, heading ? [] : targets)) {
         if (!target) {
-          parent.append(words);
+          writePlain(parent, words);
           continue;
         }
         // A span and not a button, because a button can't wrap across two lines.
@@ -116,8 +128,8 @@ export function createTranscript({ settings, imageUrl, onTap }: Options): Transc
         settle();
       } else {
         let index = 0;
-        const fade = (parent: HTMLElement, text: string) => {
-          for (const { text: words, target } of segment(text, tappable ? targets : [])) {
+        const fade: Write = (parent, text, heading) => {
+          for (const { text: words, target } of segment(text, tappable && !heading ? targets : [])) {
             const holder = target ? el('span', { className: 'link' }) : parent;
             for (const character of words) {
               const letter = el('span', { className: 'letter' }, character);
@@ -160,6 +172,6 @@ export function createTranscript({ settings, imageUrl, onTap }: Options): Transc
 /** Scrolls to the prompt, unless that would push the start of a long passage off the screen. */
 function keepInView(passage: HTMLElement, reducedMotion: boolean): void {
   const end = document.documentElement.scrollHeight - innerHeight;
-  const start = passage.getBoundingClientRect().top + scrollY - 32;
+  const start = passage.getBoundingClientRect().top + scrollY - HEADROOM;
   scrollTo({ top: Math.min(end, start), behavior: reducedMotion ? 'instant' : 'smooth' });
 }
