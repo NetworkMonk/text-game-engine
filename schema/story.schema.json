@@ -753,6 +753,26 @@
                 }
               }
             ]
+          },
+          "suggest": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "when": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "on"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

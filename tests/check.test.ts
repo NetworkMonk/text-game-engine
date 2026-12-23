@@ -38,6 +38,7 @@ describe('checkStory', () => {
     ['rules.0.do.0.end', { rules: [{ do: [{ end: 'joy' }] }] }],
     ['rules.0.do.0.say.0.when.room', { rules: [{ do: [{ say: [{ when: { room: 'attic' }, text: 'x' }] }] }] }],
     ['rules.0.do.0.default', { rules: [{ on: 'turn', do: [{ default: true }] }] }],
+    ['verbs.wave.suggest.on.0', { verbs: { wave: { words: ['wave'], suggest: { on: ['ferry'] } } } }],
     ['mood.palette', { mood: { palette: 'mauve' } }],
     ['music.song.file', { music: { song: { file: 'assets/song.mp3' } } }],
   ])('reports an error at %s', (path, changes) => {

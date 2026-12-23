@@ -93,7 +93,8 @@
     "wave": {
       "words": ["wave", "wave at", "wave to"],
       "object": "optional",
-      "reply": "You wave. Nobody is there to see it."
+      "reply": "You wave. Nobody is there to see it.",
+      "suggest": { "on": ["ferry"], "when": { "remembers": "knows_signal" } }
     }
   },
   "rules": [

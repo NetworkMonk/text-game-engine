@@ -164,7 +164,11 @@ export function checkStory(story: Story, assets: ReadonlySet<string>): Problem[]
     }
   }
 
-  for (const [id, verb] of Object.entries(story.verbs)) checkText(`verbs.${id}.reply`, verb.reply);
+  for (const [id, verb] of Object.entries(story.verbs)) {
+    checkText(`verbs.${id}.reply`, verb.reply);
+    verb.suggest?.on.forEach((thing, i) => reference(`verbs.${id}.suggest.on.${i}`, 'thing', thing, things));
+    checkCondition(`verbs.${id}.suggest.when`, verb.suggest?.when);
+  }
   for (const [id, music] of Object.entries(story.music)) {
     if ('file' in music) asset(`music.${id}.file`, music.file);
   }

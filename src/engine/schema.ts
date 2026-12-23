@@ -130,6 +130,8 @@ const verb = z.strictObject({
   words: names,
   object: z.enum(['none', 'optional', 'required']).default('optional'),
   reply: text.optional(),
+  /** Which things offer this verb when tapped, and from when. Typing it always works. */
+  suggest: z.strictObject({ on: z.array(id).min(1), when: condition.optional() }).optional(),
 });
 
 const colour = z.string().regex(/^#[0-9a-f]{6}$/i, 'colours look like #1a2b3c');
