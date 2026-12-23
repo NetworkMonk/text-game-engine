@@ -1,0 +1,22 @@
+{
+  "name": "text-game-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/validate.ts",
+    "schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/schema.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
