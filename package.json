@@ -12,7 +12,8 @@
     "test:browser": "playwright test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ui.json",
     "validate": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/validate.ts",
-    "schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/schema.ts"
+    "schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/schema.ts",
+    "screenshots": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/screenshots.ts"
   },
   "dependencies": {
     "@fontsource/jersey-10": "^5.3.1",
