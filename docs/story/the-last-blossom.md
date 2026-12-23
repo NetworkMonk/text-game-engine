@@ -653,3 +653,209 @@ These go beyond the story we agreed. Strike out any you don't want.
 2. Is the humour at the right level? It's there to keep the story from getting heavy, and it's easy to turn down.
 3. Do you want the setting to stay **a Japanese mountain village that's never named**, or to be somewhere you know?
 4. Is "It's the same train" too much of a giveaway?
+
+---
+
+## 16. Lines added while building
+
+Playing the draft showed some gaps: things a player will obviously try that had no answer. None of these change the story. Edit them like the rest.
+
+### Two openings that now introduce people by name
+
+The game called them Mrs Ito and Ren before the player could have known. These replace the **First visit** texts in sections 6 and 9.
+
+**The tea house, first visit**
+
+> Six low tables, all of them taken. The room smells of roasted tea and wet wool. The name over the door is Ito, so the woman behind the counter must be Mrs Ito. She's drying a cup that's already dry, and there's a key on a nail beside her head. Stairs go up at the back. The door to the lane is east.
+
+**The workshop, first visit**
+
+> Lantern frames hang from every beam, bare ribs waiting for paper. The sign outside says Ren, and that must be him, sitting on the floor in the middle of them, painting a fish in three strokes. One finished lantern stands apart from the others, on a shelf, under a cloth. The door to the lane is west.
+
+### Pointing out what Hana left
+
+Without these, players would walk straight past the note and the lantern.
+
+**Platform, loop 3 onwards**
+
+> There's a piece of paper on the bench.
+
+**Bridge, loop 4 onwards**
+
+> There's a lantern tied to the rail. It wasn't there last time.
+
+**Bridge, loop 5 onwards**
+
+> The lantern is still tied to the rail.
+
+### More things to look at
+
+**On the platform**
+
+**Drum**
+
+> You can't see it from here. It sounds like a big one, and a patient player.
+
+**Petals**
+
+> Pink where the lamp reaches them, and grey where it doesn't.
+
+**Path**
+
+> Worn steps, going up. It isn't far.
+
+**Rails**
+
+> They go on south without you.
+
+**In the lane**
+
+**Tea house**
+
+> Light, steam and an open door.
+
+**Workshop**
+
+> Every lantern in the lane came out of there.
+
+**Tree, from the lane**
+
+> It leans over the last of the houses like somebody reading over a shoulder.
+
+**Boy**
+
+> About six. He's just been trusted with something alive.
+
+**Drum, from the lane**
+
+> A big drum on a cart, and a small man hitting it.
+
+**In the tea house**
+
+**Cup**
+
+> White, plain, and by now the driest cup in the village.
+
+**Counter**
+
+> Worn into a dip on her side of it.
+
+**Tea, loop 1**
+
+> Roasted, and very hot. Everybody has some but you.
+
+**Tables**
+
+> Families, mostly. They've gone quiet, the way people do when they're not listening.
+
+**At the bridge**
+
+**Bridge**
+
+> Old planks and new ones. The new ones don't creak.
+
+**Hillside**
+
+> Trees, then dark, then more mountain.
+
+**In Hana's room**
+
+**Hook**
+
+> Empty. There's a thread of red wool caught on it.
+
+**Stairs, going down**
+
+> Eleven steps. The ninth one creaks.
+
+**At the tree**
+
+**Poles**
+
+> Somebody has wrapped cloth round the top of each one, so that it won't rub.
+
+**In the workshop**
+
+**Frames**
+
+> Give each of them an hour and some paper, and they'd be lanterns.
+
+### More answers
+
+**Asking Mrs Ito about Hana, once she has told you the truth**
+
+> "She'll be on her way by now," says Mrs Ito. "I hope she is, anyway."
+
+**Asking people in the lane about anything else**
+
+> "Couldn't say," says somebody, and somebody else agrees.
+
+**Showing the whole letter to the woman**
+
+> "There," she says. "Now you have."
+
+**Showing the whole letter to Mrs Ito**
+
+> She reads it to the end this time. "Well, then," she says. "What are you doing in here?"
+
+**Showing the whole letter to Ren**
+
+> "Good paper," he says. "Good ink too, in the right light."
+
+**Following the woman once she has come back**
+
+> There's nobody to chase. She's right beside you.
+
+**Crossing the bridge once she has come back**
+
+> There's only hillside over there, and the dark. Everything you came for is on this side.
+
+**Following anyone, anywhere else**
+
+> There's nobody here to follow.
+
+**Knocking on the door upstairs**
+
+> You knock. Nobody comes. Down at the counter the drying stops, and then starts again.
+
+**Forcing anything else**
+
+> It isn't that sort of problem.
+
+**Drinking the second cup**
+
+> It's good tea. It isn't yours.
+
+**Drinking anything else**
+
+> You aren't thirsty. You're only stalling.
+
+**Calling out in the lane, the tea house or the workshop**
+
+> You call her name. A few people look round, and then look away.
+
+**Calling out anywhere else**
+
+> You call her name. Nobody answers.
+
+**Waving anywhere else**
+
+> You wave. Nobody you know waves back.
+
+**The train leaving, straight after the player has tried to board**
+
+The draft shuts the doors twice here, so this one starts later.
+
+> The train pulls out, and the last lit window slides past you and into the dark.
+
+**Boarding when there is no train**
+
+> There's no train here to board.
+
+**Lifting anything else**
+
+> You leave it where it is.
+
+**Saying "Sparrow" to the wrong person**
+
+> You say the name. Nobody here was listening for it.

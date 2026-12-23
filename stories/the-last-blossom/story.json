@@ -1,0 +1,1172 @@
+{
+  "$schema": "../../schema/story.schema.json",
+  "format": 1,
+  "id": "the-last-blossom",
+  "version": "1.0.0",
+  "title": "The Last Blossom",
+  "author": "James Plant",
+  "intro": "Three days ago a letter came from your sister Hana. The rain had got to it before you did. Half the words are gone, but the ones that are left were enough to put you on a train.\n\nIt has taken all day. The mountains came up around the line at about four o'clock, and you haven't seen a town since.",
+  "start": "platform",
+  "mood": { "weather": "blossom", "palette": "dusk", "music": "still" },
+  "facts": {
+    "last_night": { "scope": "resets", "initial": false },
+    "train_here": { "scope": "resets", "initial": true },
+    "woman_here": { "scope": "resets", "initial": false },
+    "key_hidden": { "scope": "resets", "initial": false },
+    "times_asked": { "scope": "resets", "initial": 0 },
+    "met_woman": { "scope": "remembered", "initial": false },
+    "knows_name": { "scope": "remembered", "initial": false },
+    "coats_known": { "scope": "remembered", "initial": false },
+    "line_1": { "scope": "remembered", "initial": false },
+    "line_2": { "scope": "remembered", "initial": false },
+    "line_3": { "scope": "remembered", "initial": false },
+    "letter_understood": { "scope": "remembered", "initial": false }
+  },
+  "rooms": {
+    "platform": {
+      "name": "Platform",
+      "description": [
+        {
+          "when": { "facts": { "train_here": false } },
+          "text": "The platform is empty. The rails shine for a little way under the lamp and then they don't. There's a bench, and a timetable in a frame. The path goes north to the lane."
+        },
+        {
+          "when": { "remembers": "letter_understood" },
+          "text": "Blossom again, coming straight down through the lamplight. The train stands behind you with its doors open. In the last carriage a woman in a grey coat is looking at her hands."
+        },
+        {
+          "when": { "loop": { "min": 3 } },
+          "text": "There's snow on the platform, in April. Up in the lane nobody seems to have noticed. The train stands behind you with its doors open, and the path climbs north."
+        },
+        {
+          "when": { "loop": { "min": 2 } },
+          "text": "The same lamp, and the same drum. But it's raining now, and the petals are stuck to the planks. The train stands behind you with its doors open. The path climbs north to the lane."
+        },
+        {
+          "text": "The platform is a strip of planks under one lamp, pale with fallen petals. Behind you the train stands with its doors open, ticking as it cools. A path climbs north to a lane hung with paper lanterns. Someone up there is beating a drum, slowly, with all night to do it in."
+        }
+      ],
+      "exits": { "north": { "to": "lane", "names": ["lane", "path"] } },
+      "scenery": {
+        "train": {
+          "names": ["train", "carriage", "last carriage", "window", "woman", "grey coat"],
+          "description": [
+            {
+              "when": { "remembers": "coats_known" },
+              "text": "The last carriage. A grey coat, nothing special. You know how your sister sits when she's trying not to be seen."
+            },
+            {
+              "when": { "loop": { "min": 2 } },
+              "text": "You look straight at the last carriage this time. A woman in a grey coat, turning away. She was ready for you."
+            },
+            {
+              "text": "Lit windows, most of them empty. In the last carriage there's a woman in a grey coat. She turns away from the glass just as you look up."
+            }
+          ],
+          "when": { "facts": { "train_here": true } }
+        },
+        "timetable": {
+          "names": ["timetable", "frame"],
+          "description": "One line of it matters. The evening train arrives at 6.40 and leaves at 6.41. After that there's nothing until morning.",
+          "read": "One line of it matters. The evening train arrives at 6.40 and leaves at 6.41. After that there's nothing until morning."
+        },
+        "lamp": { "names": ["lamp", "moths"], "description": "Moths have found it, whatever the weather." },
+        "bench": {
+          "names": ["bench", "seat"],
+          "description": "A plain bench, facing the rails. Somebody has sat here lately: there's a clear patch in the petals.",
+          "when": { "loop": { "max": 2 } }
+        },
+        "note": {
+          "names": ["note", "piece of paper", "bench"],
+          "description": "There's a note on the bench, held down with a stone. It's Hana's writing.\n\n\"You're stubborn. So am I.\"",
+          "read": "There's a note on the bench, held down with a stone. It's Hana's writing.\n\n\"You're stubborn. So am I.\"",
+          "when": { "loop": { "min": 3 } }
+        },
+        "rails": { "names": ["rails", "tracks"], "description": "They go on south without you." },
+        "station_drum": {
+          "names": ["drum"],
+          "description": "You can't see it from here. It sounds like a big one, and a patient player."
+        },
+        "station_petals": {
+          "names": ["petals", "planks"],
+          "description": "Pink where the lamp reaches them, and grey where it doesn't."
+        },
+        "steps": { "names": ["steps", "worn path"], "description": "Worn steps, going up. It isn't far." }
+      }
+    },
+    "lane": {
+      "name": "The lane",
+      "description": [
+        {
+          "when": { "seen": "this_loop" },
+          "text": "The lane, still crowded. Tea house to the west, workshop to the east, the tree to the north, the station to the south."
+        },
+        {
+          "when": { "seen": "earlier_loop" },
+          "text": "The lane again. The boy with the goldfish is about to drop it. There. The tea house is west and the workshop is east. The great tree stands at the top of the lane, to the north, and the station is back down the path to the south."
+        },
+        {
+          "text": "Paper lanterns hang in two long rows, and the whole village seems to be out walking under them. To the west a tea house has its door propped open. Across from it, to the east, a workshop glows orange. The lane runs north, uphill, to a blossom tree bigger than any of the houses."
+        }
+      ],
+      "exits": {
+        "north": { "to": "tree", "names": ["blossom tree", "tree", "hill"] },
+        "east": { "to": "workshop", "names": ["workshop", "lantern workshop"] },
+        "south": { "to": "platform", "names": ["station", "platform", "path"] },
+        "west": { "to": "tea_house", "names": ["tea house"] }
+      },
+      "scenery": {
+        "lanterns": {
+          "names": ["lanterns", "paper lantern", "paper lanterns"],
+          "description": "Fish, mostly, and flowers. The third one along flickers. It will go on doing that all night."
+        },
+        "goldfish": {
+          "names": ["goldfish", "bag of water"],
+          "description": "It's in a bag of water, going round. It has seen all this before too."
+        },
+        "boy": { "names": ["boy", "child"], "description": "About six. He's just been trusted with something alive." },
+        "lane_drum": {
+          "names": ["drum", "drummer"],
+          "description": "A big drum on a cart, and a small man hitting it."
+        },
+        "tea_house_front": { "names": ["tea house"], "description": "Light, steam and an open door." },
+        "workshop_front": { "names": ["workshop"], "description": "Every lantern in the lane came out of there." },
+        "far_tree": {
+          "names": ["great tree", "blossom tree"],
+          "description": "It leans over the last of the houses like somebody reading over a shoulder."
+        }
+      }
+    },
+    "tea_house": {
+      "name": "The tea house",
+      "description": [
+        {
+          "when": { "seen": "this_loop" },
+          "text": "The tea house, warm and full. Mrs Ito is behind the counter. The stairs go up, and the lane is east."
+        },
+        {
+          "when": { "seen": "earlier_loop" },
+          "text": "The same six tables, and the same cup. Mrs Ito sees you come in and starts drying it harder. The stairs are at the back, and the door to the lane is east."
+        },
+        {
+          "text": "Six low tables, all of them taken. The room smells of roasted tea and wet wool. The name over the door is Ito, so the woman behind the counter must be Mrs Ito. She's drying a cup that's already dry, and there's a key on a nail beside her head. Stairs go up at the back. The door to the lane is east."
+        }
+      ],
+      "exits": {
+        "east": { "to": "lane", "names": ["lane"] },
+        "up": {
+          "to": "hanas_room",
+          "names": ["upstairs", "stairs"],
+          "when": { "has": "brass_key" },
+          "blocked": "You climb the stairs and try the door. It's locked. You listen for a while, and it stays quiet in the particular way of an empty room."
+        },
+        "out": { "to": "lane" }
+      },
+      "scenery": {
+        "key_on_nail": {
+          "names": ["key", "nail", "label"],
+          "description": "A small brass key on a nail. There's a paper label on it. The label says \"upstairs\", and under that, \"paid until tonight\".",
+          "read": "A small brass key on a nail. There's a paper label on it. The label says \"upstairs\", and under that, \"paid until tonight\".",
+          "when": { "facts": { "key_hidden": false }, "not": { "has": "brass_key" } }
+        },
+        "second_cup": {
+          "names": ["second cup", "full cup", "tea"],
+          "description": "Fresh tea, still steaming. Nobody is sitting there. When you look up, Mrs Ito says, \"I was asked to pour two.\"",
+          "when": { "loop": { "min": 2 } }
+        },
+        "cup": { "names": ["cup"], "description": "White, plain, and by now the driest cup in the village." },
+        "counter": { "names": ["counter"], "description": "Worn into a dip on her side of it." },
+        "tea": {
+          "names": ["tea", "roasted tea"],
+          "description": "Roasted, and very hot. Everybody has some but you.",
+          "when": { "loop": { "max": 1 } }
+        },
+        "tables": {
+          "names": ["tables", "families", "table"],
+          "description": "Families, mostly. They've gone quiet, the way people do when they're not listening."
+        },
+        "door": {
+          "names": ["door", "stairs", "lock", "brass lock"],
+          "description": "Eleven steps, and a door at the top with a brass lock."
+        }
+      }
+    },
+    "hanas_room": {
+      "name": "Hana's room",
+      "description": [
+        {
+          "when": { "not": { "seen": "never" } },
+          "text": "The room is still empty, and still tidy. The desk is by the open window. The stairs go down."
+        },
+        {
+          "text": "The bed is made and the window is open. There's a desk with a pot of brushes on it. There's nothing else of hers: no bag, no shoes, nothing on the hook behind the door. You can hear the lane from here, and beyond it, very small, the station. The stairs go down."
+        }
+      ],
+      "exits": { "down": { "to": "tea_house", "names": ["stairs", "tea house"] }, "out": { "to": "tea_house" } },
+      "scenery": {
+        "desk": {
+          "names": ["desk"],
+          "description": "A pot of brushes, washed. A few curls of blue ribbon, cut short. A receipt, folded once."
+        },
+        "brushes": {
+          "names": ["brushes", "pot of brushes", "brush", "pot"],
+          "description": "There's yellow paint in the bristles of the smallest one. She was painting something with lights in it."
+        },
+        "ribbon": {
+          "names": ["ribbon", "blue ribbon", "offcuts", "ribbons"],
+          "description": "Offcuts, all the same blue. The long piece must have gone somewhere."
+        },
+        "receipt": {
+          "names": ["receipt", "ticket"],
+          "description": "One single, evening train. She's folded it very neatly."
+        },
+        "window": {
+          "names": ["window"],
+          "description": "From here she could see the platform. She could have watched you arrive."
+        },
+        "bed": {
+          "names": ["bed"],
+          "description": "Hana never made a bed in her life. She's made this one with corners."
+        },
+        "hook": {
+          "names": ["hook", "wool", "thread"],
+          "description": "Empty. There's a thread of red wool caught on it."
+        },
+        "stairs_down": { "names": ["stairs"], "description": "Eleven steps. The ninth one creaks." }
+      }
+    },
+    "tree": {
+      "name": "The blossom tree",
+      "description": [
+        {
+          "when": { "seen": "this_loop" },
+          "text": "The blossom tree. The lane is south, and the path to the water goes east."
+        },
+        {
+          "when": { "seen": "earlier_loop" },
+          "text": "The tree, and all its wishes. They turn over together when the wind comes, like a page. The lane is south, and the path to the water goes east."
+        },
+        {
+          "text": "The tree is so old that its branches are propped up on poles. Hundreds of paper wishes hang from it on ribbons of every colour, turning over in the wind. The lane is back down the hill to the south. A narrow path goes east, towards the sound of water."
+        }
+      ],
+      "exits": {
+        "south": { "to": "lane", "names": ["lane", "hill"] },
+        "east": { "to": "bridge", "names": ["water", "path", "bridge", "narrow path"] }
+      },
+      "scenery": {
+        "blossom_tree": {
+          "names": ["tree", "blossom tree", "branches", "blossom", "petals"],
+          "description": "It must drop a thousand petals a minute. It doesn't seem to have any fewer."
+        },
+        "wishes": {
+          "names": ["wishes", "wish", "ribbons", "paper wishes", "ribbon", "paper"],
+          "description": "Red ribbons, green ones, white, gold, blue. You could be here all night, and in a way you are.",
+          "read": "You turn one over. \"Let my knee get better.\" You try another. \"A better umbrella.\""
+        },
+        "blue_wish": {
+          "names": ["blue wish", "blue ribbon"],
+          "description": "\"One last night here, before somewhere new. And let it last until we've said goodbye properly.\""
+        },
+        "poles": {
+          "names": ["poles"],
+          "description": "Somebody has wrapped cloth round the top of each one, so that it won't rub."
+        }
+      }
+    },
+    "bridge": {
+      "name": "The bridge",
+      "description": [
+        {
+          "when": { "facts": { "woman_here": true } },
+          "text": "The footbridge, and the noise of the stream. The woman in the red coat is leaning on the rail beside you. The way back is west."
+        },
+        {
+          "when": { "not": { "seen": "never" } },
+          "text": "The footbridge, and the noise of the stream. The woman in the red coat is ahead of you again, walking quickly. She has the same distance on you that she always has. The way back is west."
+        },
+        {
+          "text": "The path ends at a footbridge over a fast, loud stream. On the far side there's only hillside, and it's dark. A woman in a red coat is crossing ahead of you, walking quickly. You gave Hana a coat that colour two winters ago. The way back is west."
+        }
+      ],
+      "exits": { "west": { "to": "tree", "names": ["blossom tree", "tree", "path"] } },
+      "scenery": {
+        "footbridge": {
+          "names": ["footbridge", "bridge", "planks"],
+          "description": "Old planks and new ones. The new ones don't creak."
+        },
+        "stream": {
+          "names": ["stream", "water", "petals"],
+          "description": "Petals go under the bridge in a long raft and come out the other side in pieces."
+        },
+        "hillside": {
+          "names": ["hillside", "far side", "hill"],
+          "description": "Trees, then dark, then more mountain."
+        },
+        "tied_lantern": {
+          "names": ["lantern on the rail", "tied lantern", "tag", "rail"],
+          "description": "Someone has tied a lantern to the rail, low down, where you'd see it if you weren't running. There's a tag on it in Hana's writing.\n\n\"Slowly, this time.\"",
+          "read": "Someone has tied a lantern to the rail, low down, where you'd see it if you weren't running. There's a tag on it in Hana's writing.\n\n\"Slowly, this time.\"",
+          "when": { "loop": { "min": 4 } }
+        }
+      }
+    },
+    "workshop": {
+      "name": "The lantern workshop",
+      "description": [
+        { "when": { "seen": "this_loop" }, "text": "Bare frames, wet paint, and Ren. The lane is west." },
+        {
+          "when": { "seen": "earlier_loop" },
+          "text": "Ren is on the floor among the frames, starting the same fish. The lantern on the shelf is still under its cloth. The door to the lane is west."
+        },
+        {
+          "text": "Lantern frames hang from every beam, bare ribs waiting for paper. The sign outside says Ren, and that must be him, sitting on the floor in the middle of them, painting a fish in three strokes. One finished lantern stands apart from the others, on a shelf, under a cloth. The door to the lane is west."
+        }
+      ],
+      "exits": { "west": { "to": "lane", "names": ["lane", "door"] }, "out": { "to": "lane" } },
+      "scenery": {
+        "frames": {
+          "names": ["frames", "lantern frames", "frame"],
+          "description": "Give each of them an hour and some paper, and they'd be lanterns."
+        },
+        "fish": { "names": ["fish", "paint"], "description": "Three strokes, and it's swimming." },
+        "covered_lantern": {
+          "names": ["covered lantern", "lantern", "cloth", "shelf"],
+          "description": "It's about the size of a loaf. There's a light on under the cloth.",
+          "when": { "not": { "has": "painted_lantern" } }
+        }
+      }
+    }
+  },
+  "items": {
+    "letter": { "names": ["letter", "Hana's letter"], "description": "", "at": "player", "carry": false },
+    "brass_key": {
+      "names": ["brass key"],
+      "description": "A small brass key on a nail. There's a paper label on it. The label says \"upstairs\", and under that, \"paid until tonight\".",
+      "at": "nowhere"
+    },
+    "painted_lantern": {
+      "names": ["painted lantern", "lantern"],
+      "description": "Hana has painted a train, side on, with yellow windows. There's a small face in the last one. On the platform stands a very small figure with one arm straight up in the air. She's gone over the arm twice, to get it right.",
+      "at": "nowhere"
+    }
+  },
+  "characters": {
+    "people": {
+      "names": ["crowd", "people", "festival-goers", "villagers", "village", "man"],
+      "description": [
+        {
+          "when": { "loop": { "min": 2 } },
+          "text": "They're dressed for a warm spring night. Whatever is falling on you isn't falling on them."
+        },
+        {
+          "text": "Everyone is dressed for a warm spring night. A few of them look at you, then find something else to look at."
+        }
+      ],
+      "here": "",
+      "at": "lane",
+      "greeting": "\"Lovely dry evening,\" says a man with an umbrella.",
+      "topics": {
+        "hana": {
+          "names": ["Hana", "sister", "letter"],
+          "reply": "You ask three people. All three say no, and all three say it before you've finished her name."
+        }
+      },
+      "unknown": "\"Couldn't say,\" says somebody, and somebody else agrees."
+    },
+    "woman": {
+      "names": ["woman in the red coat", "woman", "stranger", "red coat"],
+      "description": "From behind she could be anyone. She could be Hana.",
+      "here": "",
+      "at": "bridge",
+      "topics": {
+        "hana": {
+          "names": ["Hana", "sister"],
+          "reply": "\"I only met her this afternoon. She was easy to like. She talked about you a good deal, and never once said you were coming.\""
+        },
+        "coat": {
+          "names": ["coat", "red coat", "her coat", "grey coat", "coats"],
+          "reply": "\"We swapped. Mine was grey, nothing special. She said red was a hard colour to leave in.\""
+        },
+        "sparrow": {
+          "names": ["Sparrow"],
+          "reply": "\"It's what she called you. She said there's a person here who'd be listening for it.\""
+        },
+        "letter": {
+          "names": ["letter"],
+          "reply": [
+            { "when": { "remembers": "letter_understood" }, "text": "\"There,\" she says. \"Now you have.\"" },
+            {
+              "text": "She reads it by the light of the water. \"Are you sure you've read this?\" she says, and gives it back."
+            }
+          ]
+        }
+      },
+      "unknown": "\"I'm only wearing the coat,\" she says."
+    },
+    "mrs_ito": {
+      "names": ["Mrs Ito", "woman", "innkeeper", "keeper", "lady", "apron"],
+      "description": "Sixty or so, with her sleeves tied back. She has the look of someone who promised something and wishes she hadn't.",
+      "here": "",
+      "at": "tea_house",
+      "greeting": [
+        { "when": { "has": "brass_key" }, "text": "\"Go on up, Sparrow. Mind the ninth step.\"" },
+        { "text": "\"Sit anywhere,\" she says. There isn't anywhere." }
+      ],
+      "topics": {
+        "hana": {
+          "names": ["Hana", "sister"],
+          "reply": [
+            {
+              "when": { "has": "brass_key" },
+              "text": "\"She'll be on her way by now,\" says Mrs Ito. \"I hope she is, anyway.\""
+            },
+            {
+              "when": { "facts": { "times_asked": 0 } },
+              "text": "\"Hana?\" She turns the cup over and dries the bottom of it. \"It's a common enough name.\""
+            },
+            {
+              "text": "\"I've told you,\" she says. She hasn't. Her eyes go to the stairs, and then to the cup. \"Please don't ask me again.\""
+            }
+          ]
+        },
+        "room": {
+          "names": ["room", "key", "stairs", "upstairs", "door", "brass key"],
+          "reply": "\"That room's taken.\" She thinks about it. \"It was taken.\""
+        },
+        "train": {
+          "names": ["train", "evening train", "station", "timetable"],
+          "reply": "\"One in, one out. It's the same train.\""
+        },
+        "festival": {
+          "names": ["festival", "blossom", "lanterns", "night"],
+          "reply": "\"It's the last night. There's always someone who stays for the last night.\""
+        },
+        "weather": { "names": ["weather", "rain", "snow"], "reply": "\"Isn't it mild?\"" },
+        "letter": {
+          "names": ["letter"],
+          "reply": [
+            {
+              "when": { "remembers": "letter_understood" },
+              "text": "She reads it to the end this time. \"Well, then,\" she says. \"What are you doing in here?\""
+            },
+            {
+              "text": "She reads it with her lips moving. \"The rain got to it,\" she says. \"It gets to everything, up here.\""
+            }
+          ]
+        }
+      },
+      "unknown": "\"I just do the tea,\" she says."
+    },
+    "ren": {
+      "names": ["Ren", "man", "lantern maker"],
+      "description": "There's paint on his cuffs from several different years.",
+      "here": "",
+      "at": "workshop",
+      "greeting": [
+        {
+          "when": { "has": "painted_lantern" },
+          "text": "\"She'll have gone by now,\" Ren says. \"She always has. If you want the start of the night again, close your eyes. That's how I'd do it.\""
+        },
+        { "text": "\"If you want a fish, there's a wait,\" he says." }
+      ],
+      "topics": {
+        "hana": {
+          "names": ["Hana", "sister"],
+          "reply": [
+            {
+              "when": { "has": "painted_lantern" },
+              "text": "\"She'll have gone by now,\" Ren says. \"She always has. If you want the start of the night again, close your eyes. That's how I'd do it.\""
+            },
+            {
+              "text": "\"She ordered one lantern and painted it herself. It's for someone who's stopped asking where she is.\""
+            }
+          ]
+        },
+        "lantern": {
+          "names": ["lantern", "covered lantern", "cloth", "shelf"],
+          "reply": "\"It's not ready. Well, it's ready.\" He looks at you. \"It's not ready.\""
+        },
+        "letter": {
+          "names": ["letter"],
+          "reply": [
+            {
+              "when": { "remembers": "letter_understood" },
+              "text": "\"Good paper,\" he says. \"Good ink too, in the right light.\""
+            },
+            { "text": "\"Good paper,\" he says. \"Poor ink.\"" }
+          ]
+        }
+      },
+      "unknown": "Ren paints a fish. It seems to be his answer."
+    }
+  },
+  "verbs": {
+    "wave": {
+      "words": [
+        "wave",
+        "wave at",
+        "wave to",
+        "wave to hana",
+        "wave at hana",
+        "wave goodbye",
+        "wave goodbye to",
+        "wave goodbye to hana",
+        "say goodbye",
+        "say goodbye to",
+        "say goodbye to hana"
+      ],
+      "reply": [
+        {
+          "when": { "room": "platform" },
+          "text": "You wave at the place where the train was. You're too late for it to mean anything."
+        },
+        { "text": "You wave. Nobody you know waves back." }
+      ],
+      "suggest": { "on": ["train"], "when": { "remembers": "letter_understood" } }
+    },
+    "board": {
+      "words": ["board", "get on", "catch", "climb aboard", "get back on"],
+      "reply": "There's no train here to board."
+    },
+    "call": {
+      "words": [
+        "call",
+        "call out",
+        "call to",
+        "call hana",
+        "call for hana",
+        "shout",
+        "shout to",
+        "shout at",
+        "shout hana",
+        "shout for hana"
+      ],
+      "reply": [
+        {
+          "when": { "any": [{ "room": "lane" }, { "room": "tea_house" }, { "room": "workshop" }] },
+          "text": "You call her name. A few people look round, and then look away."
+        },
+        { "text": "You call her name. Nobody answers." }
+      ]
+    },
+    "follow": {
+      "words": ["follow", "chase", "run after", "go after", "catch up with"],
+      "object": "optional",
+      "reply": "There's nobody here to follow.",
+      "suggest": { "on": ["woman"], "when": { "facts": { "woman_here": false } } }
+    },
+    "cross": { "words": ["cross", "go across", "go over"], "reply": "There's nobody here to follow." },
+    "force": {
+      "words": ["force", "force open", "break", "break down", "break open", "kick", "kick down", "smash", "push"],
+      "object": "required",
+      "reply": "It isn't that sort of problem."
+    },
+    "knock": { "words": ["knock", "knock on", "knock at"], "reply": "It isn't that sort of problem." },
+    "drink": { "words": ["drink", "sip", "taste"], "reply": "You aren't thirsty. You're only stalling." },
+    "lift": {
+      "words": ["lift", "uncover", "raise", "remove", "move"],
+      "object": "required",
+      "reply": "You leave it where it is."
+    },
+    "take": { "words": ["pull", "tear", "untie", "steal"] },
+    "open": { "words": ["unlock"] },
+    "say": { "words": ["i am", "i'm", "my name is", "it is", "it's", "call me"] }
+  },
+  "palettes": {
+    "hearth": {
+      "background": "#24160f",
+      "text": "#fbeadb",
+      "dim": "#b89c87",
+      "accent": "#ffb36b",
+      "particle": "#ff9d5c"
+    }
+  },
+  "music": {
+    "rainfall": { "scale": "dorian", "root": "A2", "tempo": 44, "density": 0.22, "brightness": 0.3 },
+    "snowfall": { "scale": "pentatonic", "root": "G3", "tempo": 40, "density": 0.24, "brightness": 0.55 }
+  },
+  "rules": [
+    {
+      "when": {
+        "room": "platform",
+        "action": "wave",
+        "facts": { "train_here": true },
+        "remembers": "letter_understood"
+      },
+      "do": [{ "end": "goodbye" }]
+    },
+    {
+      "when": { "room": "platform", "action": "wave", "facts": { "train_here": true }, "remembers": "line_2" },
+      "do": [{ "end": "almost" }]
+    },
+    {
+      "when": { "room": "platform", "action": "wave", "facts": { "train_here": true } },
+      "do": [{ "end": "stranger" }]
+    },
+    {
+      "when": { "any": [{ "action": "board" }, { "action": "open" }, { "action": "use" }], "target": "train" },
+      "do": [{ "say": "You put your hand on the rail, and the doors shut in front of it." }]
+    },
+    {
+      "when": { "action": "board", "room": "platform", "facts": { "train_here": true } },
+      "do": [{ "say": "You put your hand on the rail, and the doors shut in front of it." }]
+    },
+    {
+      "when": { "action": "call", "room": "platform", "facts": { "train_here": true } },
+      "do": [
+        { "say": "Your voice goes the length of the platform. Behind the last window, somebody holds very still." }
+      ]
+    },
+    {
+      "when": { "any": [{ "action": "examine" }, { "action": "read" }], "target": "letter" },
+      "do": [
+        {
+          "say": "Hana's handwriting leans forward, the way it always has, as though it's late for something. The rain has taken the rest."
+        },
+        {
+          "say": [
+            { "when": { "remembers": "line_1" }, "text": "Please don't come to bring me home." },
+            { "text": "Please ░░░░░ come ░░ bring me home." }
+          ]
+        },
+        {
+          "say": [
+            {
+              "when": { "remembers": "line_2" },
+              "text": "When the lanterns are lit, I'll be leaving on the evening train."
+            },
+            { "text": "When the lanterns are lit, ░░░░ ░░ ░░░░░░░ on the evening train." }
+          ]
+        },
+        {
+          "say": [
+            { "when": { "remembers": "line_3" }, "text": "I want one last night here before somewhere new." },
+            { "text": "I want one ░░░░ night here ░░░░░░ ░░░░░░░░░ ░░░." }
+          ]
+        },
+        {
+          "say": [
+            {
+              "when": { "remembers": "letter_understood" },
+              "text": "If you come anyway, don't follow me. Just wave."
+            },
+            { "text": "If you come ░░░░░░ ░░░░░ follow me. ░░░░ ░░░░." }
+          ]
+        }
+      ]
+    },
+    {
+      "when": { "action": "drop", "target": "letter" },
+      "do": [{ "say": "You get as far as taking it out, then put it back in your pocket." }]
+    },
+    {
+      "when": { "action": "give", "target": "letter" },
+      "do": [{ "say": "You get as far as taking it out, then put it back in your pocket." }]
+    },
+    {
+      "when": { "action": "show", "target": "letter", "with": "people" },
+      "do": [
+        { "say": "You ask three people. All three say no, and all three say it before you've finished her name." }
+      ]
+    },
+    {
+      "when": { "action": "show", "target": "letter", "with": "woman", "facts": { "woman_here": true } },
+      "do": [
+        {
+          "say": [
+            { "when": { "remembers": "letter_understood" }, "text": "\"There,\" she says. \"Now you have.\"" },
+            {
+              "text": "She reads it by the light of the water. \"Are you sure you've read this?\" she says, and gives it back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "when": { "action": "show", "target": "letter", "with": "mrs_ito" },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "letter_understood" },
+              "text": "She reads it to the end this time. \"Well, then,\" she says. \"What are you doing in here?\""
+            },
+            {
+              "text": "She reads it with her lips moving. \"The rain got to it,\" she says. \"It gets to everything, up here.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "when": { "action": "show", "target": "letter", "with": "ren" },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "letter_understood" },
+              "text": "\"Good paper,\" he says. \"Good ink too, in the right light.\""
+            },
+            { "text": "\"Good paper,\" he says. \"Poor ink.\"" }
+          ]
+        }
+      ]
+    },
+    {
+      "when": { "action": "wait", "room": "bridge", "facts": { "woman_here": false } },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "met_woman" },
+              "text": "You stop. She slows, turns, and comes back. She isn't Hana. She never is."
+            },
+            {
+              "text": "You stop. The woman takes six more steps and slows down, like someone who has been counting yours. Then she turns round and walks back to you.\n\nShe isn't Hana."
+            }
+          ]
+        },
+        { "set": { "woman_here": true, "met_woman": true } }
+      ]
+    },
+    {
+      "when": {
+        "room": "bridge",
+        "any": [{ "action": "follow" }, { "action": "cross" }, { "action": "go", "direction": "east" }],
+        "facts": { "woman_here": false }
+      },
+      "do": [
+        {
+          "reset": "You run. The planks boom under you. The woman looks back, and she's frightened, and she isn't Hana.\n\nEvery lantern in the village goes out at once. In the dark, a long way down, a train whistles."
+        }
+      ]
+    },
+    {
+      "when": { "room": "bridge", "action": "follow" },
+      "do": [{ "say": "There's nobody to chase. She's right beside you." }]
+    },
+    {
+      "when": { "room": "bridge", "any": [{ "action": "cross" }, { "action": "go", "direction": "east" }] },
+      "do": [{ "say": "There's only hillside over there, and the dark. Everything you came for is on this side." }]
+    },
+    {
+      "when": {
+        "room": "bridge",
+        "facts": { "woman_here": false },
+        "any": [
+          { "action": "talk" },
+          { "action": "ask" },
+          { "action": "call" },
+          { "action": "say" },
+          { "action": "show" },
+          { "action": "give" },
+          { "action": "wave" }
+        ]
+      },
+      "do": [{ "say": "She's too far ahead, and the stream is louder than you are. If anything, she speeds up." }]
+    },
+    {
+      "when": { "action": "talk", "target": "woman" },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "knows_name" },
+              "text": "\"Go and get warm, Sparrow. Mrs Ito's is the place with the door open.\""
+            },
+            {
+              "text": "\"You must be Sparrow,\" she says. \"She told me you'd run. I was to keep walking if you ran.\"\n\nNobody has called you Sparrow since you were small. Only Hana ever did."
+            }
+          ]
+        },
+        { "set": { "knows_name": true } }
+      ]
+    },
+    {
+      "when": { "action": "ask", "target": "woman", "topic": "coat" },
+      "do": [{ "default": true }, { "set": { "coats_known": true } }]
+    },
+    {
+      "when": { "action": "ask", "target": "woman", "topic": "sparrow" },
+      "do": [{ "default": true }, { "set": { "knows_name": true } }]
+    },
+    {
+      "when": {
+        "room": "tea_house",
+        "has": "brass_key",
+        "any": [{ "action": "say" }, { "action": "ask", "target": "mrs_ito" }],
+        "topic": "sparrow"
+      },
+      "do": [{ "say": "\"Go on up, Sparrow. Mind the ninth step.\"" }]
+    },
+    {
+      "when": {
+        "room": "tea_house",
+        "not": { "has": "brass_key" },
+        "any": [
+          { "action": "say", "topic": "sparrow" },
+          { "action": "ask", "topic": "sparrow" },
+          { "action": "say", "topic": "i am sparrow" },
+          { "action": "say", "topic": "i'm sparrow" },
+          { "action": "say", "topic": "my name is sparrow" },
+          { "action": "say", "topic": "it's sparrow" }
+        ]
+      },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "line_1" },
+              "text": "Mrs Ito puts the cup down. \"Well,\" she says, \"that's that, then,\" and gives you the key."
+            },
+            {
+              "text": "Mrs Ito puts the cup down. It's the first time you've seen her let go of it.\n\n\"She said if you used that name I could stop lying to you.\" She wipes her hands. \"She said you'd come to take her home. She said she'd go with you, too, because she always does. So she asked me to help her not go.\"\n\nShe puts the key in your hand. \"Top of the stairs. She won't mind now.\""
+            }
+          ]
+        },
+        {
+          "say": [
+            { "when": { "remembers": "line_1" }, "text": "" },
+            {
+              "text": "You take out the letter. \"Please\", then a smudge, then \"come\". You had never wondered what was under the smudge. It's just long enough for \"don't\"."
+            }
+          ]
+        },
+        { "give": "brass_key" },
+        { "set": { "line_1": true } }
+      ]
+    },
+    {
+      "when": {
+        "action": "ask",
+        "target": "mrs_ito",
+        "topic": "hana",
+        "facts": { "times_asked": 2 },
+        "not": { "has": "brass_key" }
+      },
+      "do": [
+        {
+          "reset": "\"Where is she?\" you say, too loudly. The cup breaks. Mrs Ito looks at the pieces, and then at you, and she's so sorry for you that you have to look away.\n\nWhen you look back the lanterns are out. A train whistles."
+        }
+      ]
+    },
+    {
+      "when": { "action": "ask", "target": "mrs_ito", "topic": "hana", "not": { "has": "brass_key" } },
+      "do": [{ "default": true }, { "add": { "times_asked": 1 } }]
+    },
+    {
+      "when": { "action": "take", "target": "key_on_nail" },
+      "do": [
+        {
+          "say": "Mrs Ito's hand gets there first. She takes the key off its nail, drops it into her apron pocket, and doesn't say anything."
+        },
+        { "set": { "key_hidden": true } }
+      ]
+    },
+    {
+      "when": { "action": "open", "target": "door" },
+      "do": [
+        {
+          "say": [
+            { "when": { "has": "brass_key" }, "text": "\"Go on up, Sparrow. Mind the ninth step.\"" },
+            {
+              "text": "You climb the stairs and try the door. It's locked. You listen for a while, and it stays quiet in the particular way of an empty room."
+            }
+          ]
+        }
+      ]
+    },
+    { "when": { "room": "tea_house", "action": "use", "target": "brass_key" }, "do": [{ "goto": "hanas_room" }] },
+    {
+      "when": { "action": "force", "target": "door", "not": { "has": "brass_key" } },
+      "do": [
+        {
+          "reset": "You put your shoulder to it. On the second try the lock gives, and the sound goes through the tea house like a dropped tray. Everyone downstairs stops talking.\n\nThen the lights go, all of them, and there's only the dark and a train whistle."
+        }
+      ]
+    },
+    {
+      "when": { "action": "knock", "room": "tea_house" },
+      "do": [{ "say": "You knock. Nobody comes. Down at the counter the drying stops, and then starts again." }]
+    },
+    {
+      "when": { "action": "drink", "room": "tea_house", "loop": { "min": 2 } },
+      "do": [{ "say": "It's good tea. It isn't yours." }]
+    },
+    {
+      "when": { "any": [{ "action": "examine" }, { "action": "read" }], "target": "receipt" },
+      "do": [
+        {
+          "say": [
+            { "when": { "remembers": "line_2" }, "text": "One single, evening train. She's folded it very neatly." },
+            {
+              "text": "One single, evening train, today's date. One way.\n\nThere's only one evening train. You were on it."
+            }
+          ]
+        },
+        {
+          "say": [
+            { "when": { "remembers": "line_2" }, "text": "" },
+            {
+              "text": "\"When the lanterns are lit.\" You'd taken that for an instruction. She wasn't telling you which train to catch. She was telling you which one she'd be on."
+            }
+          ]
+        },
+        { "set": { "line_2": true } }
+      ]
+    },
+    {
+      "when": { "any": [{ "action": "examine" }, { "action": "read" }], "target": "blue_wish" },
+      "do": [
+        {
+          "say": [
+            {
+              "when": { "remembers": "line_3" },
+              "text": "\"One last night here, before somewhere new. And let it last until we've said goodbye properly.\""
+            },
+            {
+              "text": "There's only one ribbon in that blue. The paper on the end of it is in Hana's writing.\n\n\"One last night here, before somewhere new.\"\n\nYou turn it over. There's more on the back.\n\n\"And let it last until we've said goodbye properly.\""
+            }
+          ]
+        },
+        {
+          "say": [
+            { "when": { "remembers": "line_3" }, "text": "" },
+            {
+              "text": "\"One night here\", you'd read. As if she'd meant a hotel. The word the rain took was \"last\"."
+            }
+          ]
+        },
+        { "set": { "line_3": true } }
+      ]
+    },
+    {
+      "when": { "any": [{ "action": "take" }, { "action": "force" }, { "action": "lift" }], "target": "blue_wish" },
+      "do": [
+        {
+          "reset": "The ribbon doesn't want to come. You pull, and it snaps, and all through the tree the other wishes stop turning.\n\nThe lanterns go out in a line, from the top of the lane to the bottom. A train whistles."
+        }
+      ]
+    },
+    {
+      "when": {
+        "any": [{ "action": "talk", "target": "ren" }, { "action": "ask", "target": "ren" }],
+        "remembers": ["line_1", "line_2", "line_3"],
+        "not": { "has": "painted_lantern" }
+      },
+      "do": [
+        {
+          "say": "Ren looks at you for some time. \"You know where she is,\" he says. It isn't a question. \"So you can have this.\"\n\nHe takes the cloth off the lantern and holds it out to you in both hands."
+        },
+        { "give": "painted_lantern" }
+      ]
+    },
+    {
+      "when": {
+        "any": [{ "action": "take" }, { "action": "lift" }, { "action": "open" }],
+        "target": "covered_lantern"
+      },
+      "do": [
+        { "say": "Ren doesn't look up. He just lays his wet brush across the edge of the shelf, between you and it." }
+      ]
+    },
+    {
+      "when": { "any": [{ "action": "examine" }, { "action": "read" }], "target": "painted_lantern" },
+      "do": [
+        {
+          "say": "Hana has painted a train, side on, with yellow windows. There's a small face in the last one. On the platform stands a very small figure with one arm straight up in the air. She's gone over the arm twice, to get it right."
+        },
+        {
+          "say": [
+            { "when": { "remembers": "letter_understood" }, "text": "" },
+            {
+              "text": "\"If you come. Follow me.\" That's what you'd read, and you'd followed her all the way up a mountain. You hold the letter against the lantern so that the light comes through, and there are the rest of the words.\n\n\"If you come anyway, don't follow me. Just wave.\""
+            }
+          ]
+        },
+        { "set": { "letter_understood": true } }
+      ]
+    },
+    {
+      "when": { "action": "say", "topic": "sparrow", "room": "bridge" },
+      "do": [
+        { "say": "\"It's what she called you. She said there's a person here who'd be listening for it.\"" },
+        { "set": { "knows_name": true } }
+      ]
+    },
+    {
+      "when": { "action": "say", "topic": "sparrow" },
+      "do": [{ "say": "You say the name. Nobody here was listening for it." }]
+    },
+    {
+      "on": "turn",
+      "when": { "room": "platform", "facts": { "train_here": true } },
+      "do": [
+        {
+          "say": [
+            {
+              "when": {
+                "any": [
+                  { "action": "board" },
+                  { "action": "open", "target": "train" },
+                  { "action": "use", "target": "train" }
+                ]
+              },
+              "text": "The train pulls out, and the last lit window slides past you and into the dark."
+            },
+            {
+              "text": "The doors close. The train pulls out, and the last lit window slides past you and into the dark."
+            }
+          ]
+        },
+        { "set": { "train_here": false } }
+      ]
+    },
+    {
+      "on": "turn",
+      "when": { "facts": { "train_here": true } },
+      "do": [
+        { "say": "Behind you the train pulls out. You hear it for longer than you'd expect." },
+        { "set": { "train_here": false } }
+      ]
+    },
+    {
+      "on": "enter",
+      "when": {
+        "room": "platform",
+        "loop": { "min": 3 },
+        "not": { "any": [{ "seen": "this_loop" }, { "remembers": "letter_understood" }] }
+      },
+      "do": [{ "say": "There's a piece of paper on the bench." }]
+    },
+    {
+      "on": "enter",
+      "when": { "room": "tea_house", "loop": { "min": 2 }, "not": { "seen": "this_loop" } },
+      "do": [{ "say": "There are two cups on the counter, and one of them is full." }]
+    },
+    {
+      "on": "enter",
+      "when": { "room": "bridge", "loop": { "min": 4 } },
+      "do": [
+        {
+          "say": [
+            { "when": { "loop": { "min": 5 } }, "text": "The lantern is still tied to the rail." },
+            { "text": "There's a lantern tied to the rail. It wasn't there last time." }
+          ]
+        }
+      ]
+    },
+    { "on": "loop_start", "when": { "remembers": "letter_understood" }, "do": [{ "set": { "last_night": true } }] },
+    {
+      "on": "enter",
+      "when": { "any": [{ "room": "tea_house" }, { "room": "workshop" }, { "room": "hanas_room" }] },
+      "do": [{ "mood": { "palette": "hearth", "intensity": 0.12 } }]
+    },
+    {
+      "on": "enter",
+      "when": {
+        "any": [{ "room": "platform" }, { "room": "lane" }, { "room": "tree" }, { "room": "bridge" }],
+        "facts": { "last_night": true }
+      },
+      "do": [{ "mood": { "weather": "blossom", "palette": "dusk", "music": "still", "intensity": 0.5 } }]
+    },
+    {
+      "on": "enter",
+      "when": {
+        "any": [{ "room": "platform" }, { "room": "lane" }, { "room": "tree" }, { "room": "bridge" }],
+        "loop": { "max": 1 }
+      },
+      "do": [{ "mood": { "weather": "blossom", "palette": "dusk", "music": "still", "intensity": 0.5 } }]
+    },
+    {
+      "on": "enter",
+      "when": {
+        "any": [{ "room": "platform" }, { "room": "lane" }, { "room": "tree" }, { "room": "bridge" }],
+        "loop": { "min": 2, "max": 2 },
+        "facts": { "last_night": false }
+      },
+      "do": [{ "mood": { "weather": "rain", "palette": "rain", "music": "rainfall", "intensity": 0.5 } }]
+    },
+    {
+      "on": "enter",
+      "when": {
+        "any": [{ "room": "platform" }, { "room": "lane" }, { "room": "tree" }, { "room": "bridge" }],
+        "loop": { "min": 3 },
+        "facts": { "last_night": false }
+      },
+      "do": [{ "mood": { "weather": "snow", "palette": "frost", "music": "snowfall", "intensity": 0.5 } }]
+    }
+  ],
+  "hints": [
+    {
+      "when": { "remembers": "letter_understood" },
+      "text": "You know what she asked for. You have one moment to do it in, and it comes at the very start."
+    },
+    { "when": { "has": "painted_lantern" }, "text": "Look closely at what she painted." },
+    {
+      "when": { "remembers": ["line_1", "line_2", "line_3"] },
+      "text": "Ren was keeping something for a person who had stopped asking."
+    },
+    {
+      "when": { "remembers": ["line_1", "line_2"] },
+      "text": "There was blue ribbon on her desk. Where did the rest of it go?"
+    },
+    {
+      "when": { "remembers": "line_1" },
+      "text": "Mrs Ito has given you a key. In a new night, you may need to say the name again."
+    },
+    {
+      "when": { "remembers": "knows_name" },
+      "text": "Someone in the village is listening for that name. Try saying it aloud."
+    },
+    {
+      "when": { "any": [{ "remembers": "met_woman" }, { "loop": { "min": 2 } }] },
+      "text": "Running after people hasn't helped. What if you waited?"
+    },
+    { "text": "The lane goes up to the tree, and a path beyond it leads to the water." }
+  ],
+  "endings": {
+    "goodbye": {
+      "title": "Goodbye",
+      "text": "You don't go up to the lane. You turn round, and you put your arm straight up in the air.\n\nFor a moment nothing happens. Then, in the last carriage, Hana looks up.\n\nShe looks at you for a long time. You can see her waiting for you to call out, or run, or ask. You keep your arm where it is.\n\nShe laughs. You can't hear it, but you know what it sounds like. She puts one hand flat on the glass, and then she waves back, with her whole arm, like somebody signalling a ship.\n\nThe doors close. The train pulls out, and you wave until the last window is too small to wave at.\n\nUp in the lane the drum has changed its beat. The lanterns are burning down, one after another, the way they're supposed to. You go up to see if Mrs Ito has any tea left.\n\nThere's a train in the morning."
+    },
+    "almost": {
+      "title": "Almost",
+      "text": "You wave. In the last carriage, Hana looks up. She lifts a hand, but not very far. She's waiting for you to call her back.\n\nYou open your mouth. The doors close.\n\nShe was so nearly sure of you.",
+      "final": false
+    },
+    "stranger": {
+      "title": "A Stranger's Wave",
+      "text": "You wave at the train. You couldn't say why. It seems a pity for it to leave with nobody waving.\n\nIn the last carriage a woman in a grey coat puts her hand to the glass, and then to her mouth.\n\nThe train takes her away. You'll wonder about her, now and then, for years.",
+      "final": false
+    }
+  },
+  "loop": {
+    "opening": [
+      {
+        "when": { "remembers": "letter_understood" },
+        "text": "You step down from the evening train. This time you don't look at the village."
+      },
+      {
+        "when": { "loop": { "min": 4 } },
+        "text": "You step down from the evening train. Your foot knows how far down the platform is."
+      },
+      {
+        "when": { "loop": { "min": 3 } },
+        "text": "You step down from the evening train. The letter is in your pocket. The drum starts up in the village, on the same beat as last time."
+      },
+      {
+        "when": { "loop": { "min": 2 } },
+        "text": "You step down from the evening train with the letter in your pocket. You have done this before."
+      },
+      { "text": "You step down from the evening train with the letter in your pocket." }
+    ],
+    "restart": {
+      "words": ["close eyes", "close my eyes", "shut eyes", "restart"],
+      "when": { "any": [{ "loop": { "min": 2 } }, { "remembers": "letter_understood" }] },
+      "introduce": "When you shut your eyes you can still feel the step of the train under your foot. You could CLOSE EYES at any time, and begin the night again.",
+      "text": "You close your eyes. The drum stops. A train whistles, quite near."
+    }
+  }
+}
