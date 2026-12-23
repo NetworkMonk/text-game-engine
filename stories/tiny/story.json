@@ -1,0 +1,174 @@
+{
+  "$schema": "../../schema/story.schema.json",
+  "format": 1,
+  "id": "tiny",
+  "version": "1.0.0",
+  "title": "The Last Ferry",
+  "author": "Text Game Engine",
+  "intro": "A small story that uses every part of the engine.",
+  "start": "jetty",
+  "mood": { "weather": "blossom", "palette": "dusk", "music": "still" },
+  "facts": {
+    "ferry_here": { "scope": "resets", "initial": true },
+    "times_pressed": { "scope": "resets", "initial": 0 },
+    "knows_signal": { "scope": "remembered", "initial": false }
+  },
+  "rooms": {
+    "jetty": {
+      "name": "Jetty",
+      "description": [
+        { "when": { "seen": "this_loop" }, "text": "The jetty, as you left it." },
+        { "when": { "seen": "earlier_loop" }, "text": "The jetty again. The same gull lands on the same post." },
+        { "text": "Wet boards run out over black water. A cottage stands to the north." }
+      ],
+      "exits": { "north": { "to": "cottage", "names": ["cottage"] } },
+      "scenery": {
+        "ferry": {
+          "names": ["ferry", "boat"],
+          "description": "Someone at the rail is watching the shore.",
+          "when": { "facts": { "ferry_here": true } }
+        }
+      }
+    },
+    "cottage": {
+      "name": "Cottage",
+      "description": "One room, one fire. Stairs lead up to a hatch.",
+      "exits": {
+        "south": { "to": "jetty", "names": ["jetty"] },
+        "up": {
+          "to": "loft",
+          "names": ["loft", "hatch"],
+          "when": { "has": "brass_key" },
+          "blocked": "The hatch is locked."
+        }
+      }
+    },
+    "loft": {
+      "name": "Loft",
+      "description": "Dust, rafters, and a round window facing the sea.",
+      "exits": { "down": { "to": "cottage" } },
+      "scenery": {
+        "logbook": {
+          "names": ["logbook", "book"],
+          "description": "The last page is marked with a ribbon.",
+          "read": "\"One long wave means: go well.\""
+        }
+      },
+      "mood": { "palette": "frost" }
+    }
+  },
+  "items": {
+    "brass_key": {
+      "names": ["brass key"],
+      "description": "Small and warm.",
+      "at": "nowhere"
+    },
+    "paper_lantern": {
+      "names": ["paper lantern"],
+      "description": "A paper lantern, unlit.",
+      "at": "cottage"
+    },
+    "iron_lantern": {
+      "names": ["iron lantern"],
+      "description": "Far too heavy to lift.",
+      "here": "An iron lantern hangs from a beam.",
+      "at": "cottage",
+      "carry": false
+    }
+  },
+  "characters": {
+    "marta": {
+      "names": ["Marta", "ferrywoman"],
+      "description": "She is mending a net and not looking at you.",
+      "at": "cottage",
+      "greeting": "\"You've missed the ferry,\" she says.",
+      "topics": {
+        "ferry": { "names": ["ferry", "boat"], "reply": "\"It goes when it goes.\"" },
+        "loft": { "names": ["loft", "hatch"], "reply": "\"Say please and I might find the key.\"" }
+      },
+      "unknown": "Marta shrugs."
+    }
+  },
+  "verbs": {
+    "wave": {
+      "words": ["wave", "wave at", "wave to"],
+      "object": "optional",
+      "reply": "You wave. Nobody is there to see it."
+    }
+  },
+  "rules": [
+    {
+      "when": {
+        "room": "jetty",
+        "action": "wave",
+        "facts": { "ferry_here": true },
+        "remembers": "knows_signal"
+      },
+      "do": [{ "say": "You give one long wave." }, { "end": "go_well" }]
+    },
+    {
+      "when": { "room": "jetty", "action": "wave", "facts": { "ferry_here": true } },
+      "do": [{ "end": "stranger" }]
+    },
+    {
+      "when": { "room": "cottage", "action": "say", "topic": "Please!", "not": { "has": "brass_key" } },
+      "do": [{ "give": "brass_key" }, { "say": "Marta smiles and hands you a brass key." }]
+    },
+    {
+      "when": { "action": "read", "target": "logbook" },
+      "do": [{ "default": true }, { "set": { "knows_signal": true } }]
+    },
+    {
+      "when": { "action": "ask", "target": "marta", "topic": "ferry", "facts": { "times_pressed": 1 } },
+      "do": [{ "reset": "\"Enough,\" says Marta. The fire goes out." }]
+    },
+    {
+      "when": { "action": "ask", "target": "marta", "topic": "ferry" },
+      "do": [{ "default": true }, { "add": { "times_pressed": 1 } }]
+    },
+    {
+      "on": "turn",
+      "when": { "room": "jetty", "facts": { "ferry_here": true } },
+      "do": [{ "say": "The ferry pulls away." }, { "set": { "ferry_here": false } }]
+    },
+    {
+      "on": "turn",
+      "when": { "facts": { "ferry_here": true } },
+      "do": [{ "say": "Behind you, a ferry horn sounds." }, { "set": { "ferry_here": false } }]
+    },
+    {
+      "on": "enter",
+      "when": { "room": "loft", "seen": "never" },
+      "do": [{ "say": "The dust has not been disturbed in years." }]
+    },
+    {
+      "on": "loop_start",
+      "when": { "loop": { "min": 2 } },
+      "do": [{ "mood": { "weather": "rain" } }]
+    }
+  ],
+  "hints": [
+    { "when": { "remembers": "knows_signal" }, "text": "The ferry is there when the night begins." },
+    { "text": "Marta knows about the loft." }
+  ],
+  "endings": {
+    "go_well": { "title": "Go Well", "text": "The figure at the rail waves back." },
+    "stranger": {
+      "title": "A Stranger's Wave",
+      "text": "Someone lifts a hand. You don't know why it matters.",
+      "final": false
+    }
+  },
+  "loop": {
+    "opening": [
+      { "when": { "loop": { "min": 2 } }, "text": "You step off the ferry. You have done this before." },
+      { "text": "You step off the last ferry of the night." }
+    ],
+    "restart": {
+      "words": ["close eyes", "restart"],
+      "when": { "any": [{ "loop": { "min": 2 } }, { "remembers": "knows_signal" }] },
+      "introduce": "You could CLOSE EYES and let the night begin again.",
+      "text": "You close your eyes."
+    }
+  }
+}
