@@ -5,18 +5,27 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
+    "test:browser": "playwright test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ui.json",
     "validate": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/validate.ts",
     "schema": "node --experimental-strip-types --disable-warning=ExperimentalWarning tools/schema.ts"
   },
   "dependencies": {
+    "@fontsource/jersey-10": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "fflate": "^0.8.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
 }
