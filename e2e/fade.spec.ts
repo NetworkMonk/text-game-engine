@@ -1,16 +1,16 @@
-import { expect, latest, prompt, test } from './page.ts';
+import { expect, latest, openTiny, prompt, test } from './page.ts';
 
 test.use({ fade: true });
 
 test('finishes by itself', async ({ page }) => {
-  await page.goto('/');
+  await openTiny(page);
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(page.locator('.letter').first()).toBeAttached();
   await expect(latest(page)).toContainText('Wet boards', { timeout: 10_000 });
 });
 
 test('is completed by any key, and the letter is kept', async ({ page }) => {
-  await page.goto('/');
+  await openTiny(page);
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(page.locator('.letter').first()).toBeAttached();
   await prompt(page).blur();
@@ -20,7 +20,7 @@ test('is completed by any key, and the letter is kept', async ({ page }) => {
 });
 
 test('does not make screen readers wait', async ({ page }) => {
-  await page.goto('/');
+  await openTiny(page);
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(page.locator('[aria-live]')).toContainText('A cottage stands to the north.');
   await expect(page.locator('.letter').first()).toBeAttached();
@@ -28,7 +28,7 @@ test('does not make screen readers wait', async ({ page }) => {
 
 test('is off, along with the weather, when the device asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await openTiny(page);
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(latest(page)).toContainText('Wet boards');
   await expect(page.locator('.letter')).toHaveCount(0);

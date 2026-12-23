@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { zipSync } from 'fflate';
-import { begin, expect, latest, openStory, prompt, test, type } from './page.ts';
+import { begin, expect, latest, openStory, openTiny, prompt, test, type } from './page.ts';
 
 test('plays to the end by typing', async ({ page }) => {
   await begin(page);
@@ -13,7 +13,7 @@ test('plays to the end by typing', async ({ page }) => {
 test('picks up where it left off after a reload', async ({ page }) => {
   await begin(page);
   await type(page, 'north', 'take paper lantern');
-  await page.reload();
+  await openTiny(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.locator('.past')).toContainText('You take the paper lantern.');
   await expect(latest(page)).toContainText('One room, one fire.');
@@ -81,6 +81,8 @@ test('fits a narrow screen', async ({ page }) => {
   // A long passage shows its beginning. After a short one, the prompt is in view.
   await type(page, 'north');
   await expect(latest(page).getByRole('heading', { name: 'Cottage' })).toBeInViewport();
+  const menu = (await page.locator('.corner').boundingBox())!;
+  await expect.poll(async () => (await latest(page).boundingBox())!.y).toBeGreaterThanOrEqual(menu.y + menu.height);
   await type(page, 'inventory');
   await expect(prompt(page)).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -121,7 +123,7 @@ test.describe('story files', () => {
     await openStory(page, 'broken.json', { ...story, start: 'hal' });
     await expect(page.getByRole('alert')).toContainText('there is no room called "hal". Did you mean "hall"?');
     await page.getByRole('button', { name: 'Begin' }).click();
-    await expect(latest(page)).toContainText('Wet boards');
+    await expect(latest(page)).toContainText('The platform');
   });
 
   test('cannot add anything but text to the page', async ({ page }) => {

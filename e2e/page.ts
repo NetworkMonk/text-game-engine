@@ -28,8 +28,15 @@ export const prompt = (page: Page) => page.getByRole('textbox', { name: 'What do
 /** The passage on show, once it has finished fading in. */
 export const latest = (page: Page) => page.locator('.passage:last-child:not([aria-hidden])');
 
-export async function begin(page: Page): Promise<void> {
+/** Most tests play the tiny story, so the words of the real one can change freely. */
+export async function openTiny(page: Page): Promise<void> {
   await page.goto('/');
+  await page.locator('#story-file').setInputFiles('stories/tiny/story.json');
+  await expect(page.getByRole('heading', { name: 'The Last Ferry' })).toBeVisible();
+}
+
+export async function begin(page: Page): Promise<void> {
+  await openTiny(page);
   await page.getByRole('button', { name: 'Begin' }).click();
   await expect(latest(page)).toContainText('Wet boards');
 }

@@ -1,7 +1,7 @@
 import './no-eval.ts';
 import '@fontsource/jersey-10/latin-400.css';
 import '@fontsource/vt323/latin-400.css';
-import storyUrl from '../stories/tiny/story.json?url';
+import storyUrl from '../stories/the-last-blossom/story.json?url';
 import { createAtmosphere } from './atmosphere/index.ts';
 import { loadStory } from './engine/index.ts';
 import type { Problem, Story } from './engine/index.ts';
