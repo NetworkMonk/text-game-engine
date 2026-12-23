@@ -68,6 +68,39 @@ describe('commands', () => {
   });
 });
 
+describe('pronouns', () => {
+  const recent = { thing: 'letter', person: 'ren' };
+  const here = [letter, ito, ren];
+
+  it.each([
+    ['read it', { action: 'read', target: 'letter' }],
+    ['ask her about hana', { action: 'ask', target: 'ren', topic: 'hana' }],
+    ['give it to him', { action: 'give', target: 'letter', with: 'ren' }],
+  ])('%s', (input, expected) => {
+    expect(command(input, { here, recent })).toEqual(expected);
+  });
+
+  it('means the only person here when nobody has been mentioned', () => {
+    expect(command('talk to her')).toEqual({ action: 'talk', target: 'ito' });
+  });
+
+  it('does not reach things that are no longer here', () => {
+    expect(message('read it', { here: [ito], recent })).toBe('It isn\'t clear who or what "it" is.');
+    expect(message('talk to them', { here: [], recent })).toMatch(/isn't clear/);
+  });
+});
+
+describe('going back', () => {
+  it('becomes an ordinary move', () => {
+    expect(command('go back', { back: 'west' })).toEqual({ action: 'go', direction: 'west' });
+    expect(command('back', { back: 'west' })).toEqual({ action: 'go', direction: 'west' });
+  });
+
+  it('says so when there is no way back', () => {
+    expect(message('go back')).toBe("You can't go back from here.");
+  });
+});
+
 describe('typos', () => {
   it('corrects verbs, things and exits, and says so', () => {
     expect(parse('exmaine lettr', context())).toEqual({

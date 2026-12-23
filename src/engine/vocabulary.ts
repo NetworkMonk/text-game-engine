@@ -14,6 +14,8 @@ export interface VerbSpec {
 
 export const BUILTIN_VERBS: Record<string, VerbSpec> = {
   go: { words: ['go', 'go to', 'walk', 'walk to', 'run', 'run to', 'head', 'head to', 'enter'], object: 'exit' },
+  /** The parser turns this into "go", so rules see an ordinary move. */
+  back: { words: ['back', 'go back', 'return'], object: 'none', free: true },
   look: { words: ['look', 'l', 'look around'], object: 'optional' },
   examine: { words: ['examine', 'x', 'look at', 'inspect'], object: 'required' },
   take: { words: ['take', 'get', 'grab', 'pick up'], object: 'required' },
@@ -54,6 +56,10 @@ export const BUILTIN_VERBS: Record<string, VerbSpec> = {
   settings: { words: ['settings', 'options'], object: 'none', free: true },
   new_game: { words: ['new game'], object: 'none', free: true },
 };
+
+/** Words for the last person or thing mentioned. Which word is used for whom is the player's business. */
+export const PERSON_WORDS = new Set(['her', 'him', 'she', 'he', 'them', 'they']);
+export const THING_WORDS = new Set(['it', 'that', 'them']);
 
 /** Real verbs the engine lacks. Never "corrected" into another verb: "lock door" is not "look door". */
 export const NEVER_CORRECT = new Set([

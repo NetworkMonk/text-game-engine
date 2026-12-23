@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { StoryInput } from '../src/engine/schema.ts';
-import { begin, step } from '../src/engine/world.ts';
+import { begin, resume, step } from '../src/engine/world.ts';
 import { makeStory } from './helpers.ts';
 import { play } from './play.ts';
 
@@ -72,6 +72,21 @@ describe('built-in actions', () => {
     expect(play(story, 'take key', 'up').state.room).toBe('yard');
   });
 
+  it('goes back to the room the player came from', () => {
+    expect(play(story, 'north', 'go back').state.room).toBe('hall');
+    expect(play(story, 'go back').state).toMatchObject({ room: 'hall', turns: 0 });
+  });
+
+  it('forgets the way back when the loop restarts', () => {
+    const looped = makeStory({ ...base, loop: { restart: { words: ['restart'] } } });
+    expect(play(looped, 'north', 'restart').state.previous).toBeNull();
+  });
+
+  it('remembers who and what was mentioned last', () => {
+    expect(play(story, 'examine key', 'take it').text).toBe('You take the key.');
+    expect(play(story, 'talk to ren', 'ask him about fire').text).toBe('It is warm.');
+  });
+
   it('asks the interface to handle settings and new games', () => {
     expect(play(story, 'new game').output).toEqual([{ type: 'request', what: 'new_game' }]);
     expect(play(story, 'settings').output).toEqual([{ type: 'request', what: 'settings' }]);
@@ -113,6 +128,16 @@ describe('step', () => {
     });
     expect(play(lanterns, 'examine lantern', 'blue').text).toBe('Blue.');
     expect(play(lanterns, 'examine lantern', 'wait', 'blue').text).toMatch(/don't know how/);
+  });
+});
+
+describe('resume', () => {
+  it('describes the room in full, announces the mood and changes nothing', () => {
+    const { state } = play(story, 'north', 'south');
+    const before = structuredClone(state);
+    const output = resume(story, state);
+    expect(output.slice(0, 2)).toMatchObject([{ type: 'mood' }, { type: 'room', description: 'A bare hall.' }]);
+    expect(state).toEqual(before);
   });
 });
 

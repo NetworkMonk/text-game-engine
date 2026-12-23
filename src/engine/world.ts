@@ -1,10 +1,10 @@
 import { defaultAction, FREE_ACTIONS } from './actions.ts';
 import { parse } from './parser.ts';
-import type { ParseContext } from './parser.ts';
+import type { Command, ParseContext } from './parser.ts';
 import type { Direction, Story } from './schema.ts';
 import { createState, holds, pickText, thingsElsewhere, thingsHere } from './state.ts';
 import type { State } from './state.ts';
-import { newTurn, openLoop, runAllRules, runFirstRule, say, startNewLoop, StoryError } from './turn.ts';
+import { announceMood, describeRoom, newTurn, openLoop, runAllRules, runFirstRule, say, startNewLoop, StoryError } from './turn.ts';
 import type { OutputEvent, Turn } from './turn.ts';
 import { verbTable } from './vocabulary.ts';
 
@@ -26,6 +26,14 @@ export function begin(story: Story): StepResult {
   });
 }
 
+/** Describes where the player is, for picking up a saved game. Nothing in the story moves on. */
+export function resume(story: Story, state: State): OutputEvent[] {
+  const turn = newTurn(story, { ...structuredClone(state), mood: null, arrival: 'never' });
+  announceMood(turn);
+  if (!state.ended) describeRoom(turn);
+  return turn.output;
+}
+
 /** Carries out one line of input. Pure: the state passed in is never changed. */
 export function step(story: Story, state: State, input: string): StepResult {
   return guard(state, () => {
@@ -44,6 +52,7 @@ export function step(story: Story, state: State, input: string): StepResult {
 
     const { command } = result;
     turn.command = command;
+    remember(turn.state, story, command);
     if (command.action === 'restart') {
       startNewLoop(turn, pickText(story.loop?.restart?.text, turn));
     } else if (Object.hasOwn(FREE_ACTIONS, command.action)) {
@@ -77,7 +86,24 @@ function parseContext(story: Story, state: State): ParseContext {
       names: exit.names ?? [],
     })),
     pending: state.pending,
+    recent: state.recent,
+    back: wayBack(story, state),
   };
+}
+
+/** Notes what "it" and "her" will mean in the next command. */
+function remember(state: State, story: Story, command: Command): void {
+  for (const id of [command.target, command.with]) {
+    if (id === undefined) continue;
+    state.recent = Object.hasOwn(story.characters, id)
+      ? { ...state.recent, person: id }
+      : { ...state.recent, thing: id };
+  }
+}
+
+function wayBack(story: Story, state: State): Direction | undefined {
+  const exits = Object.entries(story.rooms[state.room]!.exits);
+  return exits.find(([, exit]) => exit.to === state.previous)?.[0] as Direction | undefined;
 }
 
 function endedMessage(story: Story, state: State): string {

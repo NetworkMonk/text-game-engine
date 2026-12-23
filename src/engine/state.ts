@@ -1,4 +1,4 @@
-import type { Command, Nameable, Pending } from './parser.ts';
+import type { Command, Nameable, Pending, Recent } from './parser.ts';
 import { PLAYER } from './schema.ts';
 import type { Condition, FactValue, Mood, Seen, Story, Text } from './schema.ts';
 import { keywords, sameWords, tokenize } from './words.ts';
@@ -10,6 +10,8 @@ export interface State {
 
   // Returns to the start with every loop.
   room: string;
+  /** The room the player came from, for "go back". */
+  previous: string | null;
   /** Where each item and character is: a room id, "player" or "nowhere". */
   places: Record<string, string>;
   visitedThisLoop: string[];
@@ -19,6 +21,7 @@ export interface State {
   /** Mood set by rules, which wins over the story's and the room's. */
   moodOverride: Mood;
   pending: Pending | null;
+  recent: Recent;
 
   // Survives every loop.
   loop: number;
@@ -62,12 +65,14 @@ function freshLoop(story: Story) {
   const movable = { ...story.items, ...story.characters };
   return {
     room: story.start,
+    previous: null,
     places: Object.fromEntries(Object.entries(movable).map(([id, thing]) => [id, thing.at])),
     visitedThisLoop: [],
     arrival: 'never' as Seen,
     turns: 0,
     moodOverride: {},
     pending: null,
+    recent: { thing: null, person: null },
   };
 }
 

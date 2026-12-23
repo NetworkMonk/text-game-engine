@@ -125,6 +125,8 @@ export function openLoop(turn: Turn): void {
 
 export function enterRoom(turn: Turn, room: string): void {
   const { state } = turn;
+  // Entering the first room of a loop is not a move, so there is nowhere to go back to.
+  if (state.visitedThisLoop.length > 0 && room !== state.room) state.previous = state.room;
   state.room = room;
   state.arrival = state.visitedThisLoop.includes(room)
     ? 'this_loop'
@@ -160,7 +162,7 @@ export function describeRoom(turn: Turn): void {
   }
 }
 
-function announceMood(turn: Turn): void {
+export function announceMood(turn: Turn): void {
   const mood = currentMood(turn.story, turn.state);
   if (JSON.stringify(mood) === JSON.stringify(turn.state.mood)) return;
   turn.state.mood = mood;

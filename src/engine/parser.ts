@@ -1,5 +1,5 @@
 import type { Direction } from './schema.ts';
-import { DIRECTION_WORDS, NEVER_CORRECT } from './vocabulary.ts';
+import { DIRECTION_WORDS, NEVER_CORRECT, PERSON_WORDS, THING_WORDS } from './vocabulary.ts';
 import type { VerbSpec } from './vocabulary.ts';
 import { capitalize, correct, keywords, sameWords, tokenize, withThe } from './words.ts';
 
@@ -28,6 +28,16 @@ export interface ParseContext {
   elsewhere: Nameable[];
   exits: { direction: Direction; names: string[] }[];
   pending?: Pending | null;
+  /** What "it" and "her" mean. */
+  recent?: Recent;
+  /** The way back to the room the player came from, if there is one. */
+  back?: Direction | undefined;
+}
+
+/** The last thing and the last person a command mentioned. */
+export interface Recent {
+  thing: string | null;
+  person: string | null;
 }
 
 /** A command split into its parts, before names are matched to things. */
@@ -50,7 +60,7 @@ export type ParseResult =
   | { kind: 'failure'; reason: FailureReason; message: string };
 
 export type FailureReason =
-  | 'empty' | 'unknown_verb' | 'unknown_thing' | 'not_here' | 'missing_object' | 'unknown_exit';
+  | 'empty' | 'unknown_verb' | 'unknown_pronoun' | 'unknown_thing' | 'not_here' | 'missing_object' | 'unknown_exit';
 
 export function parse(input: string, context: ParseContext): ParseResult {
   const words = keywords(input);
@@ -88,6 +98,10 @@ export function parse(input: string, context: ParseContext): ParseResult {
 
   const { action, rest } = verb;
   const spec = context.verbs[action]!;
+  if (action === 'back') {
+    if (!context.back) return failure('unknown_exit', "You can't go back from here.");
+    return { kind: 'command', command: { action: 'go', direction: context.back }, corrections };
+  }
   if (spec.object === 'none') return { kind: 'command', command: { action }, corrections };
   if (spec.object === 'exit') return resolveExit(action, rest, context, corrections);
   if (spec.object === 'text') {
@@ -182,6 +196,10 @@ function matchThing(
   corrections: string[],
 ): string | Nameable[] | Extract<ParseResult, { kind: 'failure' }> {
   const { here, elsewhere } = context;
+  if (words.length === 1) {
+    const meant = matchPronoun(words[0]!, context);
+    if (meant) return meant;
+  }
   const known = [...here, ...elsewhere].flatMap((thing) => [...vocabulary(thing)]);
   const fixed = words.map((word) => (known.includes(word) ? word : (correct(word, known) ?? word)));
   const newCorrections = fixed.filter((word, i) => word !== words[i]);
@@ -200,6 +218,22 @@ function matchThing(
     return failure('not_here', message);
   }
   return failure('unknown_thing', `You don't see any "${words.join(' ')}" here.`);
+}
+
+/** "it" is the last thing mentioned. "her" is the last person, or the only one here. */
+function matchPronoun(
+  word: string,
+  { here, recent }: ParseContext,
+): string | Extract<ParseResult, { kind: 'failure' }> | undefined {
+  if (!PERSON_WORDS.has(word) && !THING_WORDS.has(word)) return undefined;
+  const isHere = (id: string | null | undefined) => here.some((thing) => thing.id === id);
+  if (PERSON_WORDS.has(word)) {
+    if (isHere(recent?.person)) return recent!.person!;
+    const people = here.filter((thing) => thing.kind === 'character');
+    if (people.length === 1) return people[0]!.id;
+  }
+  if (THING_WORDS.has(word) && isHere(recent?.thing)) return recent!.thing!;
+  return failure('unknown_pronoun', `It isn't clear who or what "${word}" is.`);
 }
 
 /** Every word must belong to the thing, and at least one must be a noun: "paper" alone isn't a lantern. */
