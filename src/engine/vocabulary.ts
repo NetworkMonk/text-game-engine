@@ -64,7 +64,7 @@ export const THING_WORDS = new Set(['it', 'that', 'them']);
 /** Real verbs the engine lacks. Never "corrected" into another verb: "lock door" is not "look door". */
 export const NEVER_CORRECT = new Set([
   'lock', 'unlock', 'pull', 'push', 'kick', 'hit', 'jump', 'sing', 'sit', 'stand', 'eat', 'drink', 'call',
-  'shout', 'climb', 'kiss', 'hug', 'love', 'cook', 'book', 'turn', 'quit', 'exit', 'leave', 'send', 'sell',
+  'shout', 'climb', 'kiss', 'hug', 'love', 'cook', 'book', 'turn', 'quit', 'exit', 'leave', 'send', 'sell', 'wave',
 ]);
 
 export const DIRECTION_WORDS: Record<string, Direction> = {

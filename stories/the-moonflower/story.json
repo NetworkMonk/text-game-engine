@@ -1,0 +1,308 @@
+{
+  "$schema": "../../schema/story.schema.json",
+  "format": 1,
+  "id": "the-moonflower",
+  "version": "1.0.0",
+  "title": "The Moonflower",
+  "author": "Text Game Engine",
+  "intro": "Your grandmother's moonflower opens on one night of the year. She never once let it open alone.\n\nThis is the night, and the house is yours now.",
+  "start": "path",
+  "mood": { "weather": "snow", "intensity": 0.4, "palette": "frost", "music": "night_garden" },
+  "facts": {
+    "pot_lifted": { "scope": "resets", "initial": false },
+    "stove_lit": { "scope": "resets", "initial": false },
+    "watered": { "scope": "resets", "initial": false },
+    "finch_inside": { "scope": "resets", "initial": false },
+    "turns_waited": { "scope": "resets", "initial": 0 }
+  },
+  "rooms": {
+    "path": {
+      "name": "Garden Path",
+      "description": [
+        { "when": { "seen": "this_loop" }, "text": "The garden path. Your footprints go everywhere you've been, and a few places you only thought about." },
+        { "text": "Snow has filled the garden path to its edges. The glasshouse stands dark to the north. To the east, a potting shed leans on the wall, with a flowerpot upside down on its step." }
+      ],
+      "exits": {
+        "north": { "to": "glasshouse", "names": ["glasshouse"] },
+        "east": {
+          "to": "shed",
+          "names": ["potting shed"],
+          "when": { "has": "shed_key" },
+          "blocked": "The shed is locked. Your grandmother always hid the key under something too dull to steal."
+        }
+      },
+      "scenery": {
+        "flowerpot": {
+          "names": ["flowerpot", "pot"],
+          "adjectives": ["upturned"],
+          "description": [
+            { "when": { "facts": { "pot_lifted": true } }, "text": "An ordinary flowerpot, out of secrets." },
+            { "text": "It's frozen to the step, but not very firmly. You could lift it." }
+          ]
+        },
+        "footprints": {
+          "names": ["footprints", "snow"],
+          "description": "Yours, and one line of very small ones that belongs to a cat."
+        }
+      }
+    },
+    "shed": {
+      "name": "Potting Shed",
+      "description": "Twine, cobwebs, and the smell of last summer. A packet of seeds is pinned to the wall above the workbench.",
+      "exits": { "west": { "to": "path", "names": ["garden path"] } },
+      "scenery": {
+        "workbench": {
+          "names": ["workbench", "bench"],
+          "description": "Forty years of knife marks, and one ring left by a teacup."
+        },
+        "seed_packet": {
+          "names": ["seed packet", "packet of seeds", "packet", "seeds"],
+          "description": "The packet is empty. She kept it for what she'd written on the back.",
+          "read": "\"Moonflower. Needs warmth, then water, then company.\""
+        }
+      },
+      "mood": { "weather": "none" }
+    },
+    "glasshouse": {
+      "name": "Glasshouse",
+      "description": [
+        { "when": { "facts": { "stove_lit": true } }, "text": "The panes have misted over, and the glasshouse has shrunk to a stove, a wicker chair and the moonflower." },
+        { "text": "It's colder in here than outside. Black leaves, a wicker chair, a little iron stove with nothing in its belly but kindling. In the middle, in the best pot, stands the moonflower." }
+      ],
+      "exits": { "south": { "to": "path", "names": ["garden path"] } },
+      "scenery": {
+        "stove": {
+          "names": ["stove", "fire", "kindling"],
+          "adjectives": ["little", "iron"],
+          "description": [
+            { "when": { "facts": { "stove_lit": true } }, "text": "It ticks as it warms, like something counting." },
+            { "text": "The kindling is laid and ready. She must have done it in the autumn." }
+          ]
+        },
+        "chair": {
+          "names": ["wicker chair", "chair"],
+          "description": "It has kept her shape."
+        },
+        "moonflower": {
+          "names": ["moonflower", "flower", "bud"],
+          "description": [
+            { "when": { "facts": { "watered": true } }, "text": "The bud is looser than it was. You can see a line of white." },
+            { "when": { "facts": { "stove_lit": true } }, "text": "The leaves have lifted a little. The soil is dry as biscuit." },
+            { "text": "One long green bud, shut tight against the cold." }
+          ]
+        }
+      },
+      "mood": { "weather": "none" }
+    }
+  },
+  "items": {
+    "shed_key": {
+      "names": ["shed key", "key"],
+      "description": "Small, and so cold that it sticks to your fingers.",
+      "at": "nowhere"
+    },
+    "matchbox": {
+      "names": ["matchbox", "matches", "box of matches"],
+      "description": [
+        { "when": { "facts": { "stove_lit": true } }, "text": "One match left." },
+        { "text": "Three matches left." }
+      ],
+      "here": "A matchbox sits on the workbench.",
+      "at": "shed"
+    },
+    "watering_can": {
+      "names": ["watering can", "can"],
+      "description": [
+        { "when": { "facts": { "stove_lit": true } }, "text": "The ice inside is coming loose from the sides." },
+        { "text": "Full to the brim, and frozen solid." }
+      ],
+      "here": "A watering can stands by the door.",
+      "at": "shed"
+    }
+  },
+  "characters": {
+    "finch": {
+      "names": ["Mr Finch", "neighbour"],
+      "description": "Next door's Mr Finch, in two scarves. He has never needed a reason to be outside.",
+      "here": [
+        { "when": { "room": "glasshouse" }, "text": "Mr Finch has taken the wicker chair and is pretending not to watch the flower." },
+        { "text": "Mr Finch is sweeping his side of the wall, which is already swept." }
+      ],
+      "at": "path",
+      "greeting": [
+        { "when": { "room": "glasshouse" }, "text": "\"Shh,\" he says, and then, \"sorry. Habit. She always shushed me.\"" },
+        { "text": "\"Tonight, is it?\" He looks at the glasshouse, not at you. \"She used to ask me in for it.\"" }
+      ],
+      "topics": {
+        "grandmother": {
+          "names": ["grandmother", "gran", "her"],
+          "reply": "\"She talked to that plant more than she talked to me. I didn't mind. I could hear it all over the wall.\""
+        },
+        "moonflower": {
+          "names": ["moonflower", "flower"],
+          "reply": "\"It wants what anyone wants in January. She wrote it down somewhere. In the shed, I think.\""
+        },
+        "key": {
+          "names": ["key", "shed key", "shed"],
+          "reply": "\"I couldn't possibly say.\" He looks at the flowerpot for quite a long time."
+        }
+      },
+      "unknown": "Mr Finch thinks about it, and sweeps a bit that doesn't need sweeping."
+    }
+  },
+  "verbs": {
+    "lift": {
+      "words": ["lift", "lift up", "turn over"],
+      "object": "required",
+      "reply": "It's fine where it is.",
+      "suggest": { "on": ["flowerpot"], "when": { "facts": { "pot_lifted": false } } }
+    },
+    "light": {
+      "words": ["light", "set fire to"],
+      "object": "required",
+      "reply": "That isn't for burning.",
+      "suggest": { "on": ["stove"], "when": { "facts": { "stove_lit": false } } }
+    },
+    "water": {
+      "words": ["water"],
+      "object": "required",
+      "reply": "That won't grow, however kind you are to it.",
+      "suggest": { "on": ["moonflower"], "when": { "facts": { "watered": false } } }
+    },
+    "invite": {
+      "words": ["invite", "invite in"],
+      "object": "required",
+      "reply": "You wait politely. Nothing comes of it.",
+      "suggest": { "on": ["finch"], "when": { "room": "path" } }
+    }
+  },
+  "palettes": {
+    "stove_glow": { "background": "#24150f", "text": "#fbeadb", "dim": "#c09c84", "accent": "#ffb26b", "particle": "#ffd3a1" }
+  },
+  "music": {
+    "night_garden": { "scale": "major", "root": "G2", "tempo": 44, "density": 0.25, "brightness": 0.35 }
+  },
+  "rules": [
+    {
+      "when": { "action": "lift", "target": "flowerpot", "facts": { "pot_lifted": false } },
+      "do": [
+        { "say": "It comes away with a crack. Underneath is a ring of dry stone, and in the ring, the key to the shed." },
+        { "give": "shed_key" },
+        { "set": { "pot_lifted": true } }
+      ]
+    },
+    {
+      "when": { "action": "use", "target": "shed_key", "room": "path" },
+      "do": [{ "say": "The lock turns on the second try." }, { "goto": "shed" }]
+    },
+    {
+      "when": { "action": "light", "target": "stove", "facts": { "stove_lit": true } },
+      "do": [{ "say": "It's already lit, and pleased about it." }]
+    },
+    {
+      "when": {
+        "room": "glasshouse",
+        "has": "matchbox",
+        "facts": { "stove_lit": false },
+        "any": [{ "action": "light", "target": "stove" }, { "action": "use", "target": "matchbox" }]
+      },
+      "do": [
+        { "say": "The second match takes. The kindling catches, and the little stove remembers what it's for." },
+        { "set": { "stove_lit": true } },
+        { "mood": { "palette": "stove_glow" } }
+      ]
+    },
+    {
+      "when": { "action": "light", "target": "stove" },
+      "do": [{ "say": "You have nothing to light it with." }]
+    },
+    {
+      "when": { "action": "water", "target": "moonflower", "facts": { "watered": true } },
+      "do": [{ "say": "It has had enough. Water isn't what it's waiting for." }]
+    },
+    {
+      "when": {
+        "room": "glasshouse",
+        "has": "watering_can",
+        "facts": { "stove_lit": true },
+        "any": [{ "action": "water", "target": "moonflower" }, { "action": "use", "target": "watering_can" }]
+      },
+      "do": [
+        { "say": "You stand the can on the stove until the ice lets go. Then you water the moonflower slowly, the way she did." },
+        { "set": { "watered": true } }
+      ]
+    },
+    {
+      "when": { "action": "water", "target": "moonflower", "has": "watering_can" },
+      "do": [{ "say": "You tip the can. The ice inside knocks once, and nothing comes out." }]
+    },
+    {
+      "when": { "action": "water", "target": "moonflower" },
+      "do": [{ "say": "You have nothing to water it with." }]
+    },
+    {
+      "when": { "action": "invite", "target": "finch", "room": "path", "facts": { "stove_lit": true } },
+      "do": [
+        { "say": "\"Well,\" says Mr Finch. \"If there's a fire.\" He is over the wall before you've finished asking." },
+        { "move": { "thing": "finch", "to": "glasshouse" } },
+        { "set": { "finch_inside": true } }
+      ]
+    },
+    {
+      "when": { "action": "invite", "target": "finch", "room": "path" },
+      "do": [{ "say": "\"It's colder in there than out here. Get the stove going, and ask me again.\"" }]
+    },
+    {
+      "on": "enter",
+      "when": { "room": "path" },
+      "do": [{ "mood": "default" }]
+    },
+    {
+      "on": "enter",
+      "when": { "room": "glasshouse", "facts": { "stove_lit": true } },
+      "do": [{ "mood": { "palette": "stove_glow" } }]
+    },
+    {
+      "on": "turn",
+      "when": { "room": "glasshouse", "facts": { "watered": true } },
+      "do": [{ "add": { "turns_waited": 1 } }]
+    },
+    {
+      "on": "turn",
+      "when": { "room": "glasshouse", "facts": { "turns_waited": 1 } },
+      "do": [{ "say": "The bud moves. You're almost sure it moved." }]
+    },
+    {
+      "on": "turn",
+      "when": { "room": "glasshouse", "facts": { "turns_waited": 3 } },
+      "do": [{ "say": "One white petal lets go of the others." }]
+    },
+    {
+      "on": "turn",
+      "when": { "facts": { "turns_waited": 5, "finch_inside": true } },
+      "do": [{ "end": "good_company" }]
+    },
+    {
+      "on": "turn",
+      "when": { "facts": { "turns_waited": 5 } },
+      "do": [{ "end": "in_bloom" }]
+    }
+  ],
+  "hints": [
+    { "when": { "facts": { "watered": true } }, "text": "It has warmth and water. All that's left is to stay, and perhaps not alone." },
+    { "when": { "facts": { "stove_lit": true } }, "text": "The moonflower's soil is dry." },
+    { "when": { "has": "matchbox" }, "text": "The glasshouse is very cold, and the stove is ready." },
+    { "when": { "has": "shed_key" }, "text": "You have the key to the shed." },
+    { "text": "What on that step is too dull to steal?" }
+  ],
+  "endings": {
+    "in_bloom": {
+      "title": "In Bloom",
+      "text": "It opens the way a held breath goes out. For a minute the whole glasshouse smells of summer.\n\nYou stay until the last petal is still. Somebody ought to, and tonight it's you."
+    },
+    "good_company": {
+      "title": "Good Company",
+      "text": "It opens the way a held breath goes out, and Mr Finch forgets to pretend he isn't looking.\n\n\"There you are,\" he says. He may be talking to the flower.\n\nNeither of you says anything else until morning."
+    }
+  }
+}

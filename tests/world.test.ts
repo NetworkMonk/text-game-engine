@@ -27,6 +27,10 @@ const base: Partial<StoryInput> = {
 };
 const story = makeStory(base);
 
+it('does not take a wave for "save"', () => {
+  expect(play(makeStory(), 'wave').text).toMatch(/don't know how to "wave"/);
+});
+
 describe('built-in actions', () => {
   it('opens with the room and what is in it', () => {
     const { output } = begin(story);
