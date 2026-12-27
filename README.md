@@ -10,7 +10,9 @@ It opens with **The Last Blossom**, a mystery that takes ten to fifteen minutes.
 
 ## Play it
 
-You need [Node.js](https://nodejs.org) 22.13 or later.
+**[Play it in your browser](https://networkmonk.github.io/text-game-engine/)**, with nothing to install.
+
+To run it yourself, you need [Node.js](https://nodejs.org) 22.13 or later.
 
 ```bash
 npm install
@@ -82,6 +84,8 @@ The automated browser tests run in Chrome, at desktop and phone sizes. The game 
 | `npm run schema` | Updates the JSON Schema that editors use, after a change to the story format |
 | `npm run screenshots` | Retakes the pictures above, with `npm run dev` already running |
 | `npm run build` | Builds the site into `dist` |
+
+When you push to `main`, GitHub runs the unit tests and the type check, then publishes the game to GitHub Pages.
 
 | Folder | What's in it |
 |---|---|
