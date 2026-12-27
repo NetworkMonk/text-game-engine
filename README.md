@@ -93,6 +93,8 @@ The automated browser tests run in Chrome, at desktop and phone sizes. The game 
 
 The [design document](docs/superpowers/specs/2026-12-23-text-game-engine-design.md) explains the decisions in more depth. **It gives away the whole of The Last Blossom**, and so does everything in `docs/story`, so play first.
 
-## Credits
+## Licence and credits
+
+The code and the stories are under the [MIT licence](LICENSE).
 
 The lettering is [Jersey 10](https://fonts.google.com/specimen/Jersey+10) and [VT323](https://fonts.google.com/specimen/VT323), both under the SIL Open Font License.
